@@ -1,0 +1,67 @@
+.delivery-illustration {
+  margin: 20px 0 0;
+  max-width: 470px;
+  width: 100%;
+}
+.delivery-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  overflow: visible;
+}
+.delivery-livery { filter: brightness(0) invert(1); opacity: 0.9; }
+.delivery-truck { animation: delivery-ride 2.8s ease-in-out infinite; }
+.delivery-wheel { animation: delivery-wheel 2.8s linear infinite; }
+.delivery-route { animation: delivery-dashes 8s linear infinite; }
+.delivery-pin { animation: delivery-pin 3.2s ease-in-out infinite; }
+.delivery-illustration[data-seen="true"] .delivery-parcel {
+  animation: delivery-parcel-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.delivery-illustration[data-seen="true"] .delivery-parcel-two { animation-delay: 0.18s; }
+.delivery-illustration[data-seen="true"] .delivery-parcel-three { animation-delay: 0.36s; }
+.delivery-illustration[data-motion="paused"] * { animation-play-state: paused !important; }
+.delivery-illustration[data-reduced="true"] * { animation: none !important; }
+.delivery-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+  color: #d3d3d3;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.delivery-motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 8px 8px;
+  min-height: 35px;
+  font-size: 0.875rem;
+  color: #d3d3d3;
+  white-space: nowrap;
+}
+.delivery-motion-control:is(:hover, :focus-visible) { color: #fff; }
+.delivery-motion-control:disabled { cursor: default; opacity: 0.65; }
+@keyframes delivery-ride {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+@keyframes delivery-wheel { to { transform: rotate(360deg); } }
+@keyframes delivery-dashes { to { stroke-dashoffset: -40; } }
+@keyframes delivery-pin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes delivery-parcel-in {
+  from { opacity: 0; transform: translateY(-28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 850px) {
+  .delivery-illustration { max-width: 460px; margin: 8px auto 0; }
+}
+@media (max-width: 600px) {
+  .delivery-caption { flex-wrap: wrap; gap: 6px; }
+  .delivery-motion-control { padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delivery-illustration * { animation: none !important; }
+}

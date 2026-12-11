@@ -1,0 +1,32 @@
+.hero-film { position: absolute; inset: 0; }
+.hero-reference .hero-film :is(.hero-poster, .hero-video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 50%;
+}
+.site-shell .hero-reference .hero-video {
+  filter: brightness(1.12);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.site-shell .hero-reference .hero-video[data-ready="true"] { opacity: 1; }
+@media (max-width: 640px) {
+  /* Show the truck AND branded cartons rather than cutting a wide film to a sliver. */
+  .site-shell .hero-reference .hero-media { inset: 0; }
+  .hero-reference .hero-film {
+    top: 100px;
+    bottom: auto;
+    left: -20%;
+    width: 120%;
+    aspect-ratio: 16 / 9;
+    mask-image: linear-gradient(#000 72%, transparent 100%);
+  }
+  .hero-reference .hero-film :is(.hero-poster, .hero-video) { object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .hero-reference .hero-video { transition: none; }
+}

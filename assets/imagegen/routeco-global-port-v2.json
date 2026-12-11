@@ -1,0 +1,11 @@
+{
+  "asset": "routeco-global-port-v2",
+  "created_at": "2026-12-11",
+  "tool": "Built-in image_gen",
+  "prompt": "Use case: photorealistic-natural. Asset type: original premium freight-forwarding website hero image, landscape 16:9. Create a new photographic composition, not a variation or reproduction of an existing website image. A modern container ship with a graphite hull moving slowly out of a contemporary Gulf container terminal, seen from an elevated oblique aerial viewpoint. The ship is the clear focal point near the center-right, with stacked shipping containers in restrained rust-orange, slate blue, and off-white, calm natural blue-green water, geometric dock lines and slender gantry cranes receding into a softly hazy distant shoreline. No famous landmarks needed. Refined editorial logistics campaign photography, physically convincing ship proportions, realistic cranes and container details, gentle morning side light, bright silver-gray atmosphere, clear midtones, rich but natural color. Strong architectural composition that also works as a portrait crop around the ship. Keep the lower-left foreground mostly calm water and subdued dock surface for website headline readability. Avoid a black or excessively dark grade, oversaturation, fake HDR, lens flares, illustration, 3D-render look, impossible vessel geometry. No lettering, no logos, no watermarks, no embedded UI or typography. Deliver the actual full-color photograph; the website will apply grayscale in CSS and reveal the natural colors on hover.",
+  "original": "assets/imagegen/routeco-global-port-v2.png",
+  "web_asset": "public/images/routeco-global-port-v2.jpg",
+  "width": 1672,
+  "height": 941,
+  "usage": "Original illustrative freight image used in the hero and sea-freight panel. No claim that this is a photograph of Routeco-owned vessels or facilities."
+}

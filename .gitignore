@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.sites/
+.openai/*.tar.gz
+*.tsbuildinfo
+artifacts/
+.DS_Store

@@ -1,0 +1,224 @@
+/* One connected composition for shipment copy, illustration, and update request. */
+.tracking .tracking-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "intro visual" "form visual";
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d5d5d52b;
+  border-radius: 4px;
+  background: #373737;
+}
+.tracking-intro {
+  grid-area: intro;
+  min-width: 0;
+  padding: 52px 56px 0;
+}
+.tracking .tracking-intro .eyebrow {
+  font-size: 0.875rem;
+  color: #d3d3d3;
+  letter-spacing: 0.1em;
+  margin-bottom: 22px;
+}
+.tracking .tracking-intro h2 {
+  font-size: clamp(1.8rem, 3.1vw, 3.1rem);
+  line-height: 1.4;
+  letter-spacing: -0.05em;
+  margin-bottom: 22px;
+}
+.tracking .tracking-intro h2 .muted { color: #c4c4c4; }
+.tracking .tracking-intro .body-muted {
+  color: #dedede;
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 385px;
+}
+.tracking-visual {
+  grid-area: visual;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 38px;
+  border-left: 1px solid #d0d0d01f;
+  background: radial-gradient(ellipse at 50% 40%, #66666645, transparent 70%), linear-gradient(150deg, #454545, #333333);
+}
+.tracking-visual .delivery-illustration {
+  width: 100%;
+  max-width: 540px;
+  margin: 0;
+}
+.tracking-visual .delivery-scene {
+  max-height: 410px;
+}
+.tracking-visual .delivery-caption {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #d0d0d02b;
+  font-size: 0.875rem;
+  color: #d8d8d8;
+  gap: 16px;
+}
+.tracking-visual .delivery-caption > span {
+  max-width: 230px;
+}
+.tracking-visual .delivery-motion-control {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: #dedede;
+  min-height: 40px;
+}
+.tracking .tracking-form-wrap {
+  grid-area: form;
+  min-width: 0;
+  padding: 28px 56px 44px;
+}
+.tracking .tracking-form label {
+  font-size: 0.875rem;
+  color: #efefef;
+  margin-bottom: 12px;
+}
+.tracking .tracking-input {
+  background: #2c2c2c;
+  border: 1px solid #9c9c9c66;
+  border-radius: 2px;
+  min-height: 58px;
+  padding: 0 16px;
+  gap: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tracking .tracking-input > svg {
+  margin: 0;
+  color: #c9c9c9;
+  width: 20px;
+}
+.tracking .tracking-input input {
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 16px 0;
+  color: #fafafa;
+}
+.tracking .tracking-input input::placeholder { color: #bcbcbc; }
+.tracking .tracking-input:focus-within {
+  border-color: #e4e4e4;
+  box-shadow: 0 0 0 3px #ffffff08;
+}
+.tracking .tracking-submit {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  background: #e9e9e9;
+  color: #252525;
+  border-color: #e9e9e9;
+}
+.tracking .tracking-submit:is(:hover, :focus-visible) {
+  background: var(--hover-accent);
+  border-color: var(--hover-accent);
+  color: #222;
+}
+.tracking .tracking-form .form-help {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #bfbfbf;
+  margin-top: 13px;
+}
+.tracking .tracking-form .form-error {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #f0d1cb;
+  margin-top: 10px;
+}
+.tracking .tracking-input.input-error { border-color: #cba79e; }
+.tracking .tracking-result {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #d0d0d033;
+  border-radius: 2px;
+  background: #ffffff05;
+}
+.tracking .tracking-result .eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: #d5d5d5;
+  margin-bottom: 14px;
+}
+.tracking .tracking-result h3 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #fafafa;
+  margin-bottom: 10px;
+}
+.tracking .tracking-result > p:not(.eyebrow) {
+  color: #dedede;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.tracking .tracking-result .text-link {
+  font-size: 0.875rem;
+  margin-top: 18px;
+}
+.tracking .tracking-call {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  border-top: 1px solid #c5c5c52b;
+  margin-top: 26px;
+  padding-top: 22px;
+  font-size: 0.875rem;
+  color: #cecece;
+}
+.tracking .tracking-call > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 9px;
+}
+.tracking .tracking-call strong { color: #f0f0f0; font-weight: 400; }
+.tracking .tracking-call:is(:hover, :focus-visible),
+.tracking .tracking-call:is(:hover, :focus-visible) strong { color: var(--hover-accent); }
+@media (max-width: 1100px) {
+  .tracking-intro { padding: 40px 32px 0; }
+  .tracking .tracking-form-wrap { padding: 24px 32px 34px; }
+  .tracking-visual { padding: 34px 26px; }
+  .tracking-visual .delivery-caption { flex-wrap: wrap; gap: 6px; }
+}
+@media (max-width: 850px) {
+  .tracking .tracking-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "visual" "form";
+  }
+  .tracking-intro { padding: 36px 32px 0; }
+  .tracking .tracking-intro h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+  .tracking .tracking-intro .body-muted { max-width: 460px; }
+  .tracking-visual {
+    border-left: 0;
+    background: transparent;
+    padding: 22px 32px;
+  }
+  .tracking-visual .delivery-illustration { max-width: 440px; }
+  .tracking-visual .delivery-scene { max-height: 280px; }
+  .tracking-visual .delivery-caption { margin-top: 12px; padding-top: 12px; flex-wrap: nowrap; }
+  .tracking .tracking-form-wrap { border-top: 1px solid #d0d0d026; padding: 28px 32px 34px; }
+}
+@media (max-width: 600px) {
+  .tracking { padding-top: 64px; padding-bottom: 64px; }
+  .tracking-intro { padding: 30px 24px 0; }
+  .tracking .tracking-intro .eyebrow { font-size: 0.8125rem; margin-bottom: 18px; }
+  .tracking .tracking-intro h2 { font-size: 1.8rem; margin-bottom: 18px; }
+  .tracking-visual { padding: 18px 24px 20px; }
+  .tracking-visual .delivery-scene { max-height: 225px; }
+  .tracking-visual .delivery-caption { font-size: 0.8125rem; flex-wrap: wrap; gap: 0; }
+  .tracking-visual .delivery-caption > span { max-width: none; }
+  .tracking-visual .delivery-motion-control { padding-left: 0; min-height: 38px; }
+  .tracking .tracking-form-wrap { padding: 24px; }
+  .tracking .tracking-input { padding: 0 13px; gap: 10px; }
+  .tracking .tracking-result { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracking .tracking-input { transition: none; }
+}

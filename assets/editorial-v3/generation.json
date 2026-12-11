@@ -1,0 +1,96 @@
+{
+  "title": "Routeco \u2014 A considered view of global freight",
+  "created_at": "2026-12-11",
+  "tool": "Built-in image_gen",
+  "art_direction": "Original editorial freight imagery in silver-gray light and restrained natural colors. The website applies grayscale at rest and reveals natural color on hover/focus.",
+  "assets": [
+    {
+      "key": "hero",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: wide 16:9 homepage hero. A precise high oblique aerial view across a contemporary Gulf intermodal freight terminal. Container rows form a beautifully ordered abstract grid in the upper and right parts of the frame; a massive ship-to-shore crane casts a delicate graphic shadow across the quay, and a narrow strip of calm blue-gray water adds scale. One small satin-silver truck provides a human scale cue. Keep the lower-left foreground mostly clean gray quay pavement and quiet water with generous open space for large white website typography. Strong architectural-photography sensibility, crisp but subtle late-morning light through thin cloud, no skyline landmark. Frame as a striking, sophisticated industrial landscape rather than a busy panorama.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-0d3da66b-377b-4795-a0e1-73115f4be31a.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/hero.png",
+      "web": "public/images/editorial-v3/hero.jpg",
+      "width": 1672,
+      "height": 941,
+      "thumb": "public/images/editorial-v3/hero-thumb.jpg"
+    },
+    {
+      "key": "air",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: portrait 4:5 service photograph. Apron-level architectural view of a pearl-silver unbranded cargo aircraft at a modern airport, focusing on the sculptural curve of its enormous engine nacelle and the long fuselage receding diagonally into light mist. Wet gray apron gives a restrained reflection. A small cargo loading platform and one distant ground worker in a muted amber vest establish scale without becoming the subject. Pale overcast daylight, real metal panel seams and believable landing gear, immaculate symmetrical geometry with a subtle off-center tension. Engine and aircraft dominate the central portrait crop. Evoke a considered transport editorial, not an airline advertisement.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-16cf8b1b-e740-4dc9-92ea-36646e62ad5a.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/air.png",
+      "web": "public/images/editorial-v3/air.jpg",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "public/images/editorial-v3/air-thumb.jpg"
+    },
+    {
+      "key": "sea",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: portrait 4:5 service photograph. Almost vertical aerial photograph of the sharp bow and forward container deck of a large cargo ship cutting through still muted blue-green water. The vessel runs from the lower center toward the upper right, with a precise fan of pale wake tracing its geometry. Stacked slate-blue, graphite, off-white and weathered copper containers create a rhythmic abstract grid. No port clutter, just vessel, water and clean negative space. Soft silver morning light, highly realistic sea texture and vessel proportions, quiet monumental scale. Composition should feel like an international fine-art architecture photograph made at sea.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-3272c6c2-6cbf-4ed3-9753-1a10df63acb3.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/sea.png",
+      "web": "public/images/editorial-v3/sea.jpg",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "public/images/editorial-v3/sea-thumb.jpg"
+    },
+    {
+      "key": "road",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: portrait 4:5 service photograph. A single unbranded satin-silver tractor-trailer follows an elegantly curved elevated road through a pale gravel-and-concrete Gulf industrial landscape. Elevated three-quarter aerial view, the road creates a powerful graphic S-curve through the frame, the truck is clearly readable in the middle/lower central area. Restrained dawn side light and a long soft shadow, subtle blue-gray cab windows and a tiny muted amber safety detail. Minimal surroundings, carefully controlled lines, tangible asphalt texture, no crowded traffic, no futuristic city, no impossible road junctions.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-036a05d7-b0da-4776-91f2-e717a5868938.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/road.png",
+      "web": "public/images/editorial-v3/road.jpg",
+      "width": 1122,
+      "height": 1402,
+      "thumb": "public/images/editorial-v3/road-thumb.jpg"
+    },
+    {
+      "key": "customs",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: landscape 16:9 service-detail photograph. Intimate precise editorial close-up of a single logistics inspector's gloved hands checking a steel bolt security seal on a brushed silver cargo container door. Focus on material quality: brushed metal latch, corrugated steel, pale protective glove, a small amber tamper-evident seal. No visible paperwork or readable numbers. Shallow depth of field, other container doors receding as a quiet geometric background. Anatomy must be correct, one pair of hands, no face required. Soft lateral daylight. A refined tactile image about care and accountability, not a generic office photo.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-5a21dc30-ed0d-4948-b73c-847f0e210082.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/customs.png",
+      "web": "public/images/editorial-v3/customs.jpg",
+      "width": 1672,
+      "height": 941,
+      "thumb": "public/images/editorial-v3/customs-thumb.jpg"
+    },
+    {
+      "key": "warehouse",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: landscape 16:9 service-detail photograph. A real contemporary high-bay logistics warehouse, long rigorously composed central aisle with tall steel pallet racks, clean pale concrete floor and repeated roof skylights. Symmetric architectural perspective with beautifully ordered stacked natural cardboard cartons and timber pallets. A single small unbranded electric forklift far down the aisle adds scale; no prominent people. Silver-gray ambient daylight, subtle warm cardboard and amber safety details visible in the color original, realistic textures and engineering, calm precision rather than a glossy computer visualization.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-7447b2d9-9faf-4f18-a5e7-be57793e0941.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/warehouse.png",
+      "web": "public/images/editorial-v3/warehouse.jpg",
+      "width": 1672,
+      "height": 941,
+      "thumb": "public/images/editorial-v3/warehouse-thumb.jpg"
+    },
+    {
+      "key": "project",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: landscape 16:9 service-detail photograph. Monumental heavy-cargo operation at a modern industrial quay: a large precision-machined steel turbine rotor is being carefully positioned over a low modular transport platform, supported by mechanically credible crane rigging and load-rated lifting slings. One or two tiny distant workers safely outside the load zone establish scale. Beautiful circular rotor geometry and fine metal machining detail, graphic diagonal crane cables, restrained yellow-ochre lifting hardware, overcast silver daylight. Photographic realism, correct weight and gravity, no floating objects, no worker under a suspended load, no unreadable signage.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-87f6d7f0-c19c-434f-911f-6d588c2ee82b.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/project.png",
+      "web": "public/images/editorial-v3/project.jpg",
+      "width": 1672,
+      "height": 941,
+      "thumb": "public/images/editorial-v3/project-thumb.jpg"
+    },
+    {
+      "key": "horizon",
+      "prompt": "Use case: photorealistic-natural. Create an entirely original fine-art editorial freight photograph for a premium logistics website, not a stock-photo clich\u00e9 or CGI render. Cohesive campaign art direction: silver-gray daylight, soft atmospheric depth, elegant steel highlights, detailed tactile materials, lifted charcoal shadows, restrained natural colors, sculptural industrial geometry, immaculate photographic composition. Maintain real physical proportions and engineering. Render in full natural color with subtle blue, copper or amber accents so CSS can reveal color on hover; the website applies grayscale at rest. No lettering, no logos, no watermark, no embedded UI, no exaggerated HDR, no lens flare, no jet-black night scene. Asset: very wide 21:9 closing website panorama. A poetic architectural study of repeating ship-to-shore gantry cranes along a distant quiet harbor, their angular silver structures dissolve gradually into pearl-gray sea haze. Calm blue-gray water in the foreground with very subtle reflections, one restrained weathered copper industrial detail. Low horizon, quiet large negative space especially on the left and lower half for white closing typography. Soft diffused afternoon light, balanced midtones, contemplative international trade atmosphere. Fresh composition, no container ship in the foreground, no dramatic sunset, no black silhouettes.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-96a7b880-c245-4552-bc57-1ed8834cab58.png",
+      "tool": "Built-in image_gen",
+      "original": "assets/editorial-v3/horizon.png",
+      "web": "public/images/editorial-v3/horizon.jpg",
+      "width": 1817,
+      "height": 866,
+      "thumb": "public/images/editorial-v3/horizon-thumb.jpg"
+    }
+  ]
+}

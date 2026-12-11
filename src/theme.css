@@ -1,0 +1,145 @@
+/* Client-led neutral grays, with a dark frame and lifted silver-gray chapters. */
+:root {
+  --page-gray: #4c4c4c;
+  --surface-gray: #626262;
+  --deep-gray: #3a3a3a;
+  --text-muted: #e1e1e1;
+  --line: #8c8c8c;
+  color: #fafafa;
+  color-scheme: dark;
+}
+.muted { color: #d1d1d1; }
+.eyebrow, .section-label { color: #e0e0e0; }
+.header {
+  background: linear-gradient(#4c4c4ced, #4c4c4cbf);
+  border-bottom-color: #c5c5c51c;
+}
+.header-solid { background: #4c4c4cf2; }
+.brand-strip {
+  background: #5a5a5a;
+  border-color: #d5d5d51a;
+}
+.brand-strip-track { color: #cdcdcd; }
+.strip-symbol { color: #919191; }
+
+/* Keep the hero media clear, with a light lower veil for silver lettering. */
+.site-shell .hero-reference .hero-poster {
+  filter: brightness(1.12);
+}
+.site-shell .hero-reference:is(:hover, :focus-within) .hero-poster {
+  filter: brightness(1.12);
+}
+.hero-reference .hero-shade {
+  background:
+    linear-gradient(180deg, #4c4c4c14 0%, transparent 27%, #4c4c4c1f 56%, #4c4c4ca6 100%),
+    linear-gradient(90deg, #2424241a 0%, transparent 65%);
+}
+.hero-reference :is(.hero-overline, .hero-word, .hero-message, .hero-foot) {
+  text-shadow: 0 2px 12px #00000066;
+}
+.button-light { background: #ececec; color: #242424; }
+.button-outline { background: #4f4f4f66; border-color: #c6c6c680; }
+.service-image { background: #4a4a4a; }
+.service-image-shade {
+  background: linear-gradient(180deg, transparent 30%, #383838cf 100%);
+}
+.service-open { color: #efefef; }
+.service-tag { color: #f7f7f7; }
+.support-services button, .support-services button svg { color: #e1e1e1; }
+
+/* The journey introduces a lighter gray chapter between the darker feature sections. */
+.shipment-journey {
+  background: linear-gradient(140deg, #696969 0%, #5e5e5e 58%, #626262 100%);
+  border-color: #adadad29;
+}
+.journey-heading > p, .journey-step-copy { color: #ededed; }
+.journey-stage-name { color: #f4f4f4; }
+.journey-media { background: #474747; border-color: #bababa30; }
+.journey-media-shade {
+  background: linear-gradient(180deg, transparent 45%, #3d3d3ded 100%);
+}
+.journey-step-dot { background: #626262; border-color: #c9c9c9; }
+.journey-step[data-active="true"] .journey-step-dot {
+  background: #ededed;
+  box-shadow: 0 0 0 5px #dadada12;
+}
+.journey-rail { background: #c9c9c92b; }
+.journey-rail > span { background: #d4d4d4; }
+.journey-navigation button { color: #eeeeee; border-color: #b7b7b74d; }
+.journey-navigation button[aria-current="step"] { color: #f7f7f7; border-color: #ebebeb; }
+.journey-navigation button:is(:hover, :focus-visible) {
+  color: var(--hover-accent);
+  border-color: var(--hover-accent);
+}
+.network {
+  background: radial-gradient(ellipse at 30% 45%, #65656566, transparent 63%), #343434;
+  border-color: #bdbdbd24;
+}
+.tracking-inner {
+  background: linear-gradient(135deg, #606060, #5e5e5e);
+  border-color: #a3a3a33b;
+  backdrop-filter: none;
+}
+.tracking-input { background: #383838; border-color: #9292926b; }
+.tracking-input:focus-within { border-color: #d4d4d4; }
+.tracking-form label, .quote-form label { color: #e9e9e9; }
+.tracking-input input, .quote-form input, .quote-form textarea, .quote-form select { color: #f2f2f2; }
+.tracking-input input::placeholder, .quote-form input::placeholder, .quote-form textarea::placeholder {
+  color: #d1d1d1;
+}
+.promise-mark svg { stroke: #c3c3c3; }
+.contact { background: #444444; }
+.contact-shade {
+  background: linear-gradient(90deg, #383838d9, #42424266), linear-gradient(0deg, #383838ad, transparent);
+}
+.contact h2 { color: #f3f3f3; }
+.footer {
+  background: #343434;
+  border-top: 1px solid #bdbdbd24;
+}
+.footer-word { color: #b9b9b9; }
+.footer-links a { color: #e3e3e3; }
+
+/* Dialogs use medium-gray surfaces and clearly separated darker inputs. */
+.dialog {
+  background: #626262;
+  border-color: #a4a4a44d;
+  scrollbar-color: #989898 #444444;
+}
+.dialog::backdrop { background: #242424c9; }
+.dialog-close { background: #454545e6; border-color: #b2b2b24d; }
+.quote-form input, .quote-form textarea, .quote-form select {
+  background: #3d3d3d;
+  border-color: #88888870;
+}
+.quote-form .optional { color: #ededed; }
+.enquiry-preview { background: #424242; color: #e9e9e9; border-color: #88888870; }
+.editorial-gallery { background: #626262; }
+.editorial-gallery-stage { background: #383838; }
+.editorial-gallery-caption .eyebrow, .editorial-gallery-count { color: #e5e5e5; }
+
+/* Restrained color at rest, full color on interaction. */
+.service-image > img, .journey-media > img, .journey-step-photo,
+.service-modal > img, .editorial-gallery-stage > img,
+.editorial-gallery-thumbnails button img, .contact > img {
+  filter: grayscale(0.2);
+}
+.service-card-button:focus-visible .service-image > img,
+.service-modal > img:focus-visible, .editorial-gallery-stage > img:focus-visible {
+  filter: grayscale(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card-button:hover .service-image > img,
+  .service-modal > img:hover, .editorial-gallery-stage > img:hover,
+  .editorial-gallery-thumbnails button:hover img, .contact:hover > img {
+    filter: grayscale(0);
+  }
+}
+@media (max-width: 600px) {
+  .hero-reference .hero-shade {
+    background: linear-gradient(180deg, transparent 0%, transparent 32%, #4c4c4c14 42%, #4c4c4c80 65%, #4c4c4cf5 100%);
+  }
+  .contact-shade {
+    background: linear-gradient(90deg, #383838d9, #42424299), linear-gradient(0deg, #383838ad, transparent);
+  }
+}

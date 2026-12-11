@@ -1,0 +1,30 @@
+{
+  "status": "waiting-for-video-provider",
+  "image": {
+    "mode": "built-in image_gen",
+    "prompt": "Use case: ads-marketing.\nAsset type: Photoreal cinematic 16:9 opening frame for Routeco Shipping website hero film, landscape.\nInput images: image 1 is the existing branded silver truck for vehicle design and restrained gray photographic grade; image 2 is the exact Routeco wordmark; image 3 is the exact Routeco emblem. Use the actual reference identity, not a new logo.\nPrimary request: A real-feeling high-end freight commercial still at an elegant modern freight terminal: a satin-silver Routeco semi-truck parked alongside a small pallet of sealed cargo cartons, with the supplied Routeco emblem and ROUTECO name clearly printed on BOTH the trailer side and the front faces of the cartons. Trailer text under wordmark: SHIPPING L.L.C. Use the supplied exact letterforms and emblem as physical vinyl/printing in correct perspective. R-O-U-T-E-C-O.\nComposition: wide cinematic eye-level three-quarter side view. Truck occupies center-right, cartons foreground lower-right but above lowest 15% of frame. Keep entire truck recognizable; cab points slightly left. The left 35 percent is quiet atmospheric terminal space for website heading overlay; don't add any overlay text. Branding on trailer is on upper-middle/right of frame and readable. Cartons large enough to recognize branding. Background restrained industrial port gantries and warehouse in soft distance.\nLighting and grade: premium silver-gray overcast light, charcoal shadows with detail, soft bright steel highlights, very restrained muted natural colors, gentle atmospheric depth. Subtly damp concrete and realistic reflections. Match existing neutral-gray/dark website. Contemporary photographed commercial film, real lens falloff, optical depth, beautiful tactile materials.\nConstraints: physically plausible truck axles, trailer, carton dimensions, lighting and typography. Clear real Routeco name on truck AND boxes. No people required. No neon, no orange/teal grade, no oversaturated colors, no black crushed shadows, no illustrative CGI look, no floating boxes, no additional brands, no watermark, no UI. This is a new scene, not a recolor of the reference.",
+    "original": "assets/hero-film-v5/opening-frame.png",
+    "poster": "public/images/editorial-v3/hero-film-v5.jpg",
+    "thumbnail": "public/images/editorial-v3/hero-film-v5-thumb.jpg"
+  },
+  "video": {
+    "provider": "Higgsfield",
+    "requestedModel": "auto",
+    "resolvedModel": "seedance_2_5",
+    "duration": 8,
+    "resolution": "1080p",
+    "aspectRatio": "16:9",
+    "generateAudio": false,
+    "prompt": "Animate this exact opening frame into a premium cinematic Routeco freight commercial for a website hero. One continuous 8-second photographed shot, a restrained slow stabilized lateral dolly right with a tiny forward drift, creating beautiful real parallax between foreground cartons, satin silver truck and distant port cranes. The truck remains parked; cargo boxes stay firmly on the pallet; no wheels turning or truck driving toward the boxes. Subtle real atmospheric harbor haze moves, soft reflected lights shimmer on wet concrete. Preserve exact vehicle geometry, carton arrangement and all supplied ROUTECO emblem and wordmark lettering on trailer and carton faces throughout every frame. Keep branding crisp, attached to the surfaces and physically consistent. Silver gray overcast grade, detailed charcoal shadows and restrained natural color, realistic lens and exposure. Keep framing medium-wide and very gentle so the trailer branding and boxes stay in view. No people entering, no cuts, no whip pans, no dramatic zoom, no new objects, no warping or changing logos, no overlays or watermarks, no flashy effects. Silent ambient film suitable for unobtrusive loop behind website text.",
+    "inputMediaId": "3fe83692-68e7-4b2f-8e4f-e268a2530fd2",
+    "quote": 128,
+    "quoteUnit": "credits",
+    "status": "rejected-before-job-start",
+    "error": "Requires plus plan or higher."
+  },
+  "integration": {
+    "source": "src/HeroFilm.tsx",
+    "pendingAsset": "public/media/routeco-hero-v5.mp4",
+    "activate": "Set heroFilm.src in src/editorialMedia.ts only after a real completed render has passed visual review."
+  }
+}

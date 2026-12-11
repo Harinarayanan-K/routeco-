@@ -1,0 +1,45 @@
+{
+  "title": "Routeco \u2014 Branded transport editorial imagery",
+  "created_at": "2026-12-11",
+  "tool": "Built-in image_gen",
+  "use_case": "compositing",
+  "references": [
+    "public/images/routeco-wordmark.png",
+    "public/images/routeco-mark.png"
+  ],
+  "assets": [
+    {
+      "key": "air",
+      "prompt": "Use case: compositing. Asset type: premium logistics website editorial photograph, portrait 4:5. Image 1 is the edit target. Image 2 is the real ROUTECO wordmark reference; Image 3 is the real enclosed-R emblem reference. Edit only the branding on the vehicle. Preserve Image 1's exact camera angle, composition, vehicle proportions, materials, background, atmospheric lighting, restrained silver-gray color grade, and all other objects. Apply the authentic supplied brand as physically painted vehicle livery, naturally integrated into panel curvature, perspective, surface texture and lighting. Reproduce the supplied logo design faithfully; the main word must read exactly \"ROUTECO\". Do not add a flat logo sticker rectangle, watermark, floating text, captions, UI, unrelated logos, invented lettering or bright brand colors. Keep branding elegant, readable and believable at web service-card size. Produce a single finished photorealistic image, same portrait composition. Aircraft edit: add the charcoal ROUTECO wordmark on the silver exterior side of the engine nacelle cowling, fitted naturally to the broad metal side panel, outside the fan opening. Use the supplied enclosed-R emblem as a small complementary fuselage marking if it fits cleanly. The branding must feel like authentic aircraft livery, not an image overlay. Preserve the engine fan, cargo loading platform, fuselage, wet apron, and reflections unchanged. Avoid putting lettering across the intake, blades or empty sky.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-aad72d86-c6b2-4166-9c77-1a207ef026bb.png",
+      "original": "assets/editorial-branded-v4/air.png",
+      "web": "public/images/editorial-v3/air-branded-v4.jpg",
+      "thumb": "public/images/editorial-v3/air-branded-v4-thumb.jpg",
+      "width": 1122,
+      "height": 1402,
+      "edit_target": "public/images/editorial-v3/air.jpg"
+    },
+    {
+      "key": "road",
+      "prompt": "Use case: compositing. Asset type: premium logistics website editorial photograph, portrait 4:5. Image 1 is the edit target. Image 2 is the real ROUTECO wordmark reference; Image 3 is the real enclosed-R emblem reference. Edit only the branding on the vehicle. Preserve Image 1's exact camera angle, composition, vehicle proportions, materials, background, atmospheric lighting, restrained silver-gray color grade, and all other objects. Apply the authentic supplied brand as physically painted vehicle livery, naturally integrated into panel curvature, perspective, surface texture and lighting. Reproduce the supplied logo design faithfully; the main word must read exactly \"ROUTECO\". Do not add a flat logo sticker rectangle, watermark, floating text, captions, UI, unrelated logos, invented lettering or bright brand colors. Keep branding elegant, readable and believable at web service-card size. Produce a single finished photorealistic image, same portrait composition. Truck edit: paint a large, clean charcoal ROUTECO wordmark with the enclosed-R emblem on the visible silver side of the box trailer. Center the branding within the trailer side, following its strong perspective; maintain the original truck silhouette, seams and reflections. Add a smaller enclosed-R emblem on the cab door only if it can be placed naturally without crowding the composition. Preserve the elegant S-curved elevated road, cab, industrial landscape and lighting unchanged. The brand must be legible and look painted onto the actual trailer, with no rectangular backing.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-e510b56a-fe86-43b8-8fa2-5ec8ce4e5ffa.png",
+      "original": "assets/editorial-branded-v4/road.png",
+      "web": "public/images/editorial-v3/road-branded-v4.jpg",
+      "thumb": "public/images/editorial-v3/road-branded-v4-thumb.jpg",
+      "width": 1122,
+      "height": 1402,
+      "edit_target": "public/images/editorial-v3/road.jpg"
+    },
+    {
+      "key": "sea",
+      "prompt": "Use case: compositing. Asset type: premium logistics website editorial photograph, portrait 4:5. Image 1 is the edit target. Image 2 is the real ROUTECO wordmark reference; Image 3 is the real enclosed-R emblem reference. Edit only the branding on the vehicle. Preserve Image 1's exact camera angle, composition, vehicle proportions, materials, background, atmospheric lighting, restrained silver-gray color grade, and all other objects. Apply the authentic supplied brand as physically painted vehicle livery, naturally integrated into panel curvature, perspective, surface texture and lighting. Reproduce the supplied logo design faithfully; the main word must read exactly \"ROUTECO\". Do not add a flat logo sticker rectangle, watermark, floating text, captions, UI, unrelated logos, invented lettering or bright brand colors. Keep branding elegant, readable and believable at web service-card size. Produce a single finished photorealistic image, same portrait composition. Ship edit: add elegant white ROUTECO lettering and the supplied enclosed-R emblem as real painted livery on the visible dark-gray bow hull. Follow the hull's perspective and curvature; keep it readable, naturally scaled and on the metal hull above the waterline. Preserve the overhead three-quarter bow view, all container stacks, forecastle fittings, wake, ocean texture and soft color grade unchanged. No branding in the water, no floating text and no billboard or oversized deck logo.",
+      "source": "/Users/harinarayanank/.codex/generated_images/01a26404-164f-7023-bc09-4a2a19620e46/exec-a0306212-4fde-4526-bd40-70fb142852f8.png",
+      "original": "assets/editorial-branded-v4/sea.png",
+      "web": "public/images/editorial-v3/sea-branded-v4.jpg",
+      "thumb": "public/images/editorial-v3/sea-branded-v4-thumb.jpg",
+      "width": 1122,
+      "height": 1402,
+      "edit_target": "public/images/editorial-v3/sea.jpg"
+    }
+  ]
+}

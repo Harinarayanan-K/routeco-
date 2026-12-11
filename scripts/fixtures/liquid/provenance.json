@@ -1,0 +1,32 @@
+{
+  "source": "https://obscurastudio.framer.website/",
+  "captured_at": "2026-12-11",
+  "content": "Background only; page text, images, branding, and controls are hidden.",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "device_scale_factor": 1
+  },
+  "material": "Liquid Gradient",
+  "seed": 648,
+  "reference_canvas_height": 13000,
+  "states": [
+    {
+      "file": "t0-y1000.png",
+      "time_seconds": 0,
+      "scroll_y": 1000
+    },
+    {
+      "file": "t5-y1000.png",
+      "time_seconds": 5,
+      "scroll_y": 1000
+    },
+    {
+      "file": "t12-y2500.png",
+      "time_seconds": 12,
+      "scroll_y": 2500
+    }
+  ],
+  "palette_note": "The original fixture palette is applied only inside the comparison test to verify geometry and timing. The production site uses the client\u2019s neutral steel-gray palette, checked separately for neutral color and luminance.",
+  "reference_palette": "reference-palette.json"
+}
