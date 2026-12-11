@@ -26,11 +26,13 @@ export function CharacterReveal({
   onMount = false,
   delay = 0,
   className = "",
+  stagger = 0.1,
 }: {
   text: string;
   onMount?: boolean;
   delay?: number;
   className?: string;
+  stagger?: number;
 }) {
   const reduced = useReducedMotion();
   if (reduced) return <span className={className}>{text}</span>;
@@ -43,7 +45,9 @@ export function CharacterReveal({
       viewport={{ once: true, amount: 0.5 }}
       variants={{
         hidden: {},
-        visible: { transition: { delayChildren: delay, staggerChildren: 0.1 } },
+        visible: {
+          transition: { delayChildren: delay, staggerChildren: stagger },
+        },
       }}
     >
       <span className="sr-only">{text}</span>

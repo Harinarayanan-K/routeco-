@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
+import useReducedMotionPreference from "./useReducedMotionPreference";
+import { useTheme } from "./ThemeProvider";
 import {
   createLiquidPalette,
   fragmentSource,
@@ -7,10 +8,11 @@ import {
   vertexSource,
 } from "./liquidMaterial";
 
-export default function SilkBackground({ paused }: { paused: boolean }) {
+export default function SilkBackground() {
+  const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const elapsed = useRef(0);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionPreference();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -80,7 +82,7 @@ export default function SilkBackground({ paused }: { paused: boolean }) {
       0,
       gl.RGBA,
       gl.UNSIGNED_BYTE,
-      createLiquidPalette(),
+      createLiquidPalette(theme),
     );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -103,7 +105,7 @@ export default function SilkBackground({ paused }: { paused: boolean }) {
     const connection = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
-    const still = !!reduced || paused || !!connection?.saveData;
+    const still = !!reduced || !!connection?.saveData;
     let frame = 0,
       scrollFrame = 0,
       lastTick = 0;
@@ -174,7 +176,7 @@ export default function SilkBackground({ paused }: { paused: boolean }) {
       gl.deleteShader(vertex);
       gl.deleteShader(fragment);
     };
-  }, [paused, reduced]);
+  }, [reduced, theme]);
 
   return (
     <div className="silk-background" aria-hidden="true">

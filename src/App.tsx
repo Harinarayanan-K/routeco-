@@ -1,6 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import {
+  Link,
+  NavLink,
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+} from "react-router-dom";
+import {
+  Brand,
+  Reveal,
+  ButtonLink,
+  PageHeading,
+  SiteFooter,
+  ContactBanner,
+  StatsBand,
+} from "./PageComponents";
+import {
+  ServicesPage,
+  ServiceDetailPage,
+  ContactPage,
+  BookingPage,
+  AboutPage,
+  GalleryPage,
+  SelectedFreight,
+  NotFoundPage,
+} from "./Pages";
+import { allServices, email, phone } from "./siteContent";
+import { ThemeToggle } from "./ThemeProvider";
+import {
   AnimatePresence,
   motion,
   useReducedMotion,
@@ -10,127 +40,22 @@ import {
 import Lenis from "lenis";
 import SilkBackground from "./SilkBackground";
 import NetworkGlobe from "./NetworkGlobe";
-import ShipmentJourney from "./ShipmentJourney";
+import ClientTestimonials from "./TestimonialsSection";
 import TrackingAnimation from "./TrackingAnimation";
 import EditorialGallery from "./EditorialGallery";
 import HeroFilm from "./HeroFilm";
-import { editorialImages } from "./editorialMedia";
-import type { EditorialImage } from "./editorialMedia";
 import { CharacterReveal, WordReveal } from "./TextReveal";
 import {
-  Check,
-  ChevronDown,
-  Copy,
   Globe2,
   Images,
-  Mail,
-  Menu,
-  Pause,
   Phone,
-  Play,
   Plus,
   Search,
   X,
+  ArrowUpRight,
 } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const email = "info@routeco.ae";
-const phone = "+971 4 341 2551";
-
-type Service = {
-  title: string;
-  tag: string;
-  text: string;
-  image: EditorialImage;
-  detail: string;
-  features: string[];
-};
-const services: Service[] = [
-  {
-    title: "Air freight",
-    tag: "When every hour matters",
-    text: "For the cargo that can’t wait. The right flight, the right paperwork, and a team that keeps pace.",
-    image: editorialImages.air,
-    detail:
-      "Time-sensitive cargo deserves more than a booking. We coordinate airline space out of Dubai, prepare your airway bill, and handle airport formalities so every handover is considered.",
-    features: [
-      "Urgent and high-value shipments",
-      "Airline booking and coordination",
-      "Import and export documentation",
-      "Airport customs formalities",
-    ],
-  },
-  {
-    title: "Sea freight",
-    tag: "Big possibilities. Considered routes.",
-    text: "Across oceans, without the uncertainty. Full and shared containers, planned around your business.",
-    image: editorialImages.sea,
-    detail:
-      "From a few pallets to a full container, we plan your shipment around the sailing, the cargo, and your timeline. Our team coordinates space to and from the main ports, including Jebel Ali.",
-    features: [
-      "Full container loads (FCL)",
-      "Less than container loads (LCL)",
-      "Import and export coordination",
-      "Sailing and port documentation",
-    ],
-  },
-  {
-    title: "Road freight",
-    tag: "The connection that goes further",
-    text: "From your door to theirs. Dependable road connections across the UAE and the wider Gulf.",
-    image: editorialImages.road,
-    detail:
-      "The last mile deserves the same care as the first. We arrange trucks, trailers, and vans across the UAE and Gulf, coordinating collection, cross-border documents, and delivery to site.",
-    features: [
-      "UAE and GCC transport",
-      "Door-to-door collection and delivery",
-      "Cross-border documentation",
-      "Truck, trailer, and van coordination",
-    ],
-  },
-];
-
-const supportServices: Service[] = [
-  {
-    title: "Customs clearance",
-    tag: "Paperwork, handled.",
-    text: "Fewer loose ends at the border.",
-    image: editorialImages.customs,
-    detail:
-      "We check your import and export documents before filing, helping prevent avoidable delays at UAE customs. Our team handles the details that keep your shipment moving.",
-    features: [
-      "UAE import and export clearance",
-      "Document checking before filing",
-      "Coordination with your freight booking",
-    ],
-  },
-  {
-    title: "Warehousing",
-    tag: "Room for your next move.",
-    text: "Space, flexibility, and a little breathing room.",
-    image: editorialImages.warehouse,
-    detail:
-      "Short- and long-term storage near the port and airport, with the practical support your goods need between journeys.",
-    features: [
-      "Short- and long-term storage",
-      "Picking and packing",
-      "Labelling and cargo preparation",
-    ],
-  },
-  {
-    title: "Project cargo",
-    tag: "A plan for the exceptional.",
-    text: "For the loads that need a different approach.",
-    image: editorialImages.project,
-    detail:
-      "Heavy, oversized, or simply awkward: some cargo needs its own plan. We coordinate the lift, route, and permits, then supervise the move.",
-    features: [
-      "Heavy and oversized cargo",
-      "Route and lift planning",
-      "Permit coordination and move supervision",
-    ],
-  },
-];
 
 const regions = [
   {
@@ -159,59 +84,18 @@ const regions = [
   },
 ];
 
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.85, ease, delay }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function Brand({ compact = false }: { compact?: boolean }) {
-  return (
-    <a className="brand" href="#home" aria-label="Routeco home">
-      <img
-        className="brand-mark"
-        src="/images/routeco-mark.png"
-        alt=""
-        width="48"
-        height="48"
-      />
-      {!compact && (
-        <img
-          className="brand-word"
-          src="/images/routeco-wordmark.png"
-          alt="Routeco Shipping L.L.C"
-          width="180"
-          height="44"
-        />
-      )}
-    </a>
-  );
-}
-
-function Header({ onQuote }: { onQuote: () => void }) {
+function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuPanel = useRef<HTMLElement>(null);
+  const location = useLocation();
   const nav = [
-    ["Services", "#services"],
-    ["Our approach", "#approach"],
-    ["Global network", "#network"],
-    ["Track shipment", "#track"],
+    ["Services", "/services"],
+    ["Our approach", "/about"],
+    ["Global network", "/network"],
+    ["Track shipment", "/tracking"],
+    ["Contact", "/contact"],
   ];
   useEffect(() => {
     const scroll = () => setScrolled(window.scrollY > 50);
@@ -220,54 +104,107 @@ function Header({ onQuote }: { onQuote: () => void }) {
     return () => window.removeEventListener("scroll", scroll);
   }, []);
   useEffect(() => {
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    setOpen(false);
+  }, [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    menuPanel.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const links = Array.from(
+          menuPanel.current?.querySelectorAll<HTMLAnchorElement>("a") || [],
+        );
+        const first = menuButton.current;
+        const last = links.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    const resize = () => {
+      if (window.innerWidth > 1000) setOpen(false);
     };
     window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, []);
+    window.addEventListener("resize", resize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", close);
+      window.removeEventListener("resize", resize);
+    };
+  }, [open]);
   return (
     <header className={`header ${scrolled || open ? "header-solid" : ""}`}>
       <Brand />
       <nav className="desktop-nav" aria-label="Main navigation">
-        {nav.map(([title, link]) => (
-          <a href={link} key={link}>
+        {nav.map(([title, to]) => (
+          <NavLink to={to} key={to}>
             {title}
-          </a>
+          </NavLink>
         ))}
       </nav>
       <div className="header-actions">
-        <button className="button button-small button-light" onClick={onQuote}>
+        <ThemeToggle />
+        <ButtonLink to="/booking" className="button-small">
           Get a quote
-        </button>
+        </ButtonLink>
         <button
-          className="menu-button icon-button"
+          ref={menuButton}
+          className={`menu-button icon-button ${open ? "is-open" : ""}`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X /> : <Menu />}
+          <span />
+          <span />
         </button>
       </div>
       <AnimatePresence>
         {open && (
           <motion.nav
+            ref={menuPanel}
             id="mobile-menu"
             className="mobile-nav"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.4, ease }}
           >
-            {nav.map(([title, link]) => (
-              <a key={link} href={link} onClick={() => setOpen(false)}>
-                {title}
-              </a>
+            <span className="eyebrow">A world of possibilities</span>
+            {nav.map(([title, to], i) => (
+              <motion.div
+                key={to}
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.055 + 0.1, duration: 0.4, ease }}
+              >
+                <NavLink to={to} onClick={() => setOpen(false)}>
+                  <span className="eyebrow" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  {title}
+                  <ArrowUpRight size={22} aria-hidden="true" />
+                </NavLink>
+              </motion.div>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)}>
-              Contact
-            </a>
+            <Link
+              className="mobile-menu-email"
+              to="/booking"
+              onClick={() => setOpen(false)}
+            >
+              Start your next shipment <ArrowUpRight size={17} />
+            </Link>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -275,19 +212,7 @@ function Header({ onQuote }: { onQuote: () => void }) {
   );
 }
 
-function Hero({
-  onQuote,
-  onGallery,
-  paused,
-  onToggleMotion,
-  onReady,
-}: {
-  onQuote: () => void;
-  onGallery: () => void;
-  paused: boolean;
-  onToggleMotion: () => void;
-  onReady: () => void;
-}) {
+function Hero({ onReady }: { onReady: () => void }) {
   const target = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -303,7 +228,7 @@ function Hero({
         className="hero-media"
         style={{ y: reduced ? 0 : mediaY, scale: reduced ? 1 : mediaScale }}
       >
-        <HeroFilm paused={paused} onReady={onReady} />
+        <HeroFilm onReady={onReady} />
       </motion.div>
       <div className="hero-shade" />
       <motion.div
@@ -344,12 +269,10 @@ function Hero({
             transition={{ delay: 0.75, duration: 0.8, ease }}
           >
             <div className="hero-buttons">
-              <button className="button button-light" onClick={onQuote}>
+              <ButtonLink to="/booking" light>
                 Let’s move your cargo
-              </button>
-              <a className="button button-outline" href="#services">
-                Explore services
-              </a>
+              </ButtonLink>
+              <ButtonLink to="/services">Explore services</ButtonLink>
             </div>
           </motion.div>
         </div>
@@ -358,33 +281,12 @@ function Hero({
             <span className="scroll-line" />
             <span>Scroll to discover</span>
           </a>
-          <button className="gallery-button" onClick={onGallery}>
+          <Link className="gallery-button" to="/gallery">
             <span className="gallery-ring">
               <Images size={14} />
             </span>
             <span>Explore our world</span>
-          </button>
-          <button
-            className="playback-control"
-            onClick={onToggleMotion}
-            disabled={!!reduced}
-            aria-label={
-              reduced
-                ? "Reduced motion enabled"
-                : paused
-                  ? "Play ambient animation"
-                  : "Pause ambient animation"
-            }
-          >
-            {paused || reduced ? <Play size={13} /> : <Pause size={13} />}
-            <span>
-              {reduced
-                ? "Reduced motion"
-                : paused
-                  ? "Play motion"
-                  : "Pause motion"}
-            </span>
-          </button>
+          </Link>
         </div>
       </motion.div>
     </section>
@@ -408,109 +310,46 @@ function Approach() {
             moving cargo should move your business forward. One point of
             contact. Considered routes. No loose ends.
           </p>
-          <a className="text-link" href="#contact">
+          <Link className="text-link" to="/about">
             Meet your next logistics partner
             <span className="link-line" />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>
   );
 }
 
-function ServiceCard({
-  service,
-  index,
-  onSelect,
-}: {
-  service: Service;
-  index: number;
-  onSelect: () => void;
-}) {
+function Services() {
   return (
-    <Reveal delay={index * 0.1} className="service-card">
-      <button
-        className="service-card-button"
-        onClick={onSelect}
-        aria-label={`Explore ${service.title}`}
-      >
-        <div className="service-image">
-          <img
-            src={service.image.src}
-            alt={service.image.alt}
-            loading="lazy"
-            width={service.image.width}
-            height={service.image.height}
-          />
-          <div className="service-image-shade" />
-          <span className="service-tag">{service.tag}</span>
-          <span className="service-open">
-            <Plus size={22} strokeWidth={1} />
-          </span>
-        </div>
-        <div className="service-info">
-          <h3>{service.title}</h3>
-          <span>Explore service</span>
-        </div>
-        <p>{service.text}</p>
-      </button>
-    </Reveal>
-  );
-}
-
-function Services({ onSelect }: { onSelect: (service: Service) => void }) {
-  return (
-    <section className="services section wrap" id="services">
+    <section className="services reference-services section wrap" id="services">
       <Reveal className="section-heading">
         <div>
-          <p className="eyebrow">
-            <span className="crosshair" />
-            Built around your cargo
-          </p>
+          <p className="eyebrow">Services — 02</p>
           <h2>
-            <CharacterReveal text="Every route." />
-            <br />
-            <span className="muted">
-              <CharacterReveal text="The same care." delay={0.18} />
-            </span>
+            <CharacterReveal text="What we do." />
           </h2>
         </div>
-        <p className="section-heading-description">
-          Different cargo. Different priorities.
-          <br />
-          The right way forward, every time.
-        </p>
+        <ButtonLink to="/services">Explore services</ButtonLink>
       </Reveal>
-      <div className="service-grid">
-        {services.map((service, i) => (
-          <ServiceCard
-            key={service.title}
-            service={service}
-            index={i}
-            onSelect={() => onSelect(service)}
-          />
+      <div className="service-row-list">
+        {allServices.map((service, i) => (
+          <Reveal key={service.slug} delay={i * 0.045}>
+            <Link className="service-row" to={`/services/${service.slug}`}>
+              <span className="service-row-number">{i + 1}</span>
+              <h3>{service.title}</h3>
+              <span className="service-row-tag">{service.tag}</span>
+              <span className="service-row-more">Explore service</span>
+              <ArrowUpRight size={20} strokeWidth={1.2} />
+            </Link>
+          </Reveal>
         ))}
       </div>
-      <Reveal className="support-services">
-        <p>
-          And everything
-          <br />
-          between the miles.
-        </p>
-        <div>
-          {supportServices.map((service) => (
-            <button key={service.title} onClick={() => onSelect(service)}>
-              <span>{service.title}</span>
-              <Plus size={18} strokeWidth={1.2} />
-            </button>
-          ))}
-        </div>
-      </Reveal>
     </section>
   );
 }
 
-function Network({ onQuote, paused }: { onQuote: () => void; paused: boolean }) {
+function Network({ onQuote }: { onQuote: () => void }) {
   const [active, setActive] = useState(0);
   return (
     <section id="network" className="network section">
@@ -536,7 +375,7 @@ function Network({ onQuote, paused }: { onQuote: () => void; paused: boolean }) 
         </Reveal>
         <div className="network-grid">
           <Reveal className="globe-container">
-            <NetworkGlobe paused={paused} region={active} regionName={regions[active].name} />
+            <NetworkGlobe region={active} regionName={regions[active].name} />
           </Reveal>
           <div className="network-detail">
             <Reveal>
@@ -612,7 +451,7 @@ function Network({ onQuote, paused }: { onQuote: () => void; paused: boolean }) 
   );
 }
 
-function Tracking({ paused }: { paused: boolean }) {
+function Tracking() {
   const [reference, setReference] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState("");
@@ -630,7 +469,11 @@ function Tracking({ paused }: { paused: boolean }) {
     setSubmitted(ref.toUpperCase());
   }
   return (
-    <section id="track" className="tracking wrap" aria-labelledby="tracking-title">
+    <section
+      id="track"
+      className="tracking wrap"
+      aria-labelledby="tracking-title"
+    >
       <Reveal className="tracking-inner">
         <div className="tracking-intro">
           <p className="eyebrow">
@@ -645,12 +488,12 @@ function Tracking({ paused }: { paused: boolean }) {
             </span>
           </h2>
           <p className="body-muted">
-            Enter your booking reference. Our team will help you find the
-            latest confirmed update.
+            Enter your booking reference. Our team will help you find the latest
+            confirmed update.
           </p>
         </div>
         <div className="tracking-visual">
-          <TrackingAnimation paused={paused} />
+          <TrackingAnimation />
         </div>
         <div className="tracking-form-wrap">
           <form onSubmit={submit} className="tracking-form" noValidate>
@@ -671,7 +514,9 @@ function Tracking({ paused }: { paused: boolean }) {
                   setSubmitted("");
                 }}
                 aria-invalid={!!error}
-                aria-describedby={error ? "tracking-help tracking-error" : "tracking-help"}
+                aria-describedby={
+                  error ? "tracking-help tracking-error" : "tracking-help"
+                }
                 required
               />
             </div>
@@ -680,7 +525,10 @@ function Tracking({ paused }: { paused: boolean }) {
                 {error}
               </p>
             )}
-            <button className="button button-light tracking-submit" type="submit">
+            <button
+              className="button button-light tracking-submit"
+              type="submit"
+            >
               Get update
             </button>
             <p id="tracking-help" className="form-help">
@@ -714,7 +562,9 @@ function Tracking({ paused }: { paused: boolean }) {
           </AnimatePresence>
           <a className="tracking-call" href="tel:+97143412551">
             <Phone size={18} strokeWidth={1.4} />
-            <span>Prefer a person? <strong>{phone}</strong></span>
+            <span>
+              Prefer a person? <strong>{phone}</strong>
+            </span>
           </a>
         </div>
       </Reveal>
@@ -815,10 +665,10 @@ function FAQ() {
             <CharacterReveal text="Clear answers." delay={0.18} />
           </span>
         </h2>
-        <a href={`mailto:${email}`} className="text-link">
+        <Link to="/contact" className="text-link">
           Ask us something else
           <span className="link-line" />
-        </a>
+        </Link>
       </Reveal>
       <div className="faq-list">
         {questions.map(({ q, a }) => (
@@ -835,99 +685,7 @@ function FAQ() {
   );
 }
 
-function Contact({ onQuote }: { onQuote: () => void }) {
-  return (
-    <>
-      <section id="contact" className="contact">
-        <img
-          src={editorialImages.horizon.src}
-          alt=""
-          loading="lazy"
-          width={editorialImages.horizon.width}
-          height={editorialImages.horizon.height}
-        />
-        <div className="contact-shade" />
-        <div className="wrap contact-inner">
-          <Reveal>
-            <p className="eyebrow">
-              Your next chapter starts with a conversation.
-            </p>
-            <h2>
-              <CharacterReveal text="Big ambitions." />
-              <br />
-              <CharacterReveal text="Let’s move them." delay={0.18} />
-            </h2>
-            <div className="contact-buttons">
-              <button className="button button-light" onClick={onQuote}>
-                Start your next shipment
-              </button>
-              <a className="button button-outline" href={`mailto:${email}`}>
-                Talk to our team
-              </a>
-            </div>
-          </Reveal>
-          <span className="contact-signoff">
-            REACH. RESOLVE. REVOLUTIONIZE.
-          </span>
-        </div>
-      </section>
-      <footer className="footer wrap">
-        <div className="footer-main">
-          <div className="footer-brand">
-            <Brand />
-            <p>
-              Freight forwarding from Dubai.
-              <br />
-              Handled with care. Connected to the world.
-            </p>
-          </div>
-          <div className="footer-links">
-            <span className="eyebrow">Explore</span>
-            <a href="#services">Our services</a>
-            <a href="#approach">Our approach</a>
-            <a href="#network">Global network</a>
-            <a href="#track">Shipment updates</a>
-          </div>
-          <div className="footer-links">
-            <span className="eyebrow">Let’s talk</span>
-            <a href={`mailto:${email}`}>{email}</a>
-            <a href="tel:+97143412551">{phone}</a>
-            <p>
-              Mon–Sat, 9am–6pm
-              <br />
-              Dubai time (GST)
-            </p>
-          </div>
-          <div className="footer-address">
-            <span className="eyebrow">Find us</span>
-            <address>
-              Office 334, The European Business Centre
-              <br />
-              Dubai Investment Park 1<br />
-              Dubai, United Arab Emirates
-              <br />
-              P.O. Box 449231
-            </address>
-          </div>
-        </div>
-        <div className="footer-word" aria-hidden="true">
-          ROUTECO
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Routeco Shipping L.L.C.</span>
-          <span>Every route starts with trust.</span>
-          <a href="#home">Back to top</a>
-        </div>
-      </footer>
-    </>
-  );
-}
-
-type Modal =
-  | { type: "quote" }
-  | { type: "gallery" }
-  | { type: "service"; service: Service }
-  | null;
+type Modal = { type: "gallery"; index: number } | null;
 
 function Dialog({
   children,
@@ -988,199 +746,82 @@ function Dialog({
   );
 }
 
-function QuoteForm() {
-  const [prepared, setPrepared] = useState<{
-    subject: string;
-    body: string;
-  } | null>(null);
-  const [draft, setDraft] = useState<Record<string, string>>({});
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-  function prepare(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    setDraft(
-      Object.fromEntries(
-        Array.from(data.entries(), ([key, value]) => [key, String(value)]),
-      ),
+const scrollPositions = new Map<string, number>();
+const pageTitles: Record<string, string> = {
+  "/": "Your ambition. In motion.",
+  "/services": "Our services",
+  "/about": "The Routeco approach",
+  "/network": "Our global network",
+  "/tracking": "Shipment updates",
+  "/contact": "Contact our team",
+  "/booking": "Request a freight quote",
+  "/gallery": "Freight in focus",
+};
+
+function PageFrame({
+  children,
+  path,
+  hash,
+  historyKey,
+  navigationType,
+}: {
+  children: ReactNode;
+  path: string;
+  hash: string;
+  historyKey: string;
+  navigationType: string;
+}) {
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    const service = allServices.find(
+      (item) => path === `/services/${item.slug}`,
     );
-    setCopied(false);
-    setCopyError(false);
-    const get = (key: string) => String(data.get(key) || "").trim();
-    setPrepared({
-      subject: `Freight enquiry — ${get("origin")} to ${get("destination")}`,
-      body: `Hello Routeco,\n\nI would like a quote for the following shipment.\n\nName: ${get("name")}\nEmail: ${get("email")}\nCompany: ${get("company") || "Not specified"}\nService: ${get("service")}\nFrom: ${get("origin")}\nTo: ${get("destination")}\n\nCargo details:\n${get("cargo")}\n\nPlease let me know the recommended route, estimated timing, and pricing.\n\nThank you,\n${get("name")}`,
+    document.title = `Routeco — ${pageTitles[path] || service?.title || "Page not found"}`;
+    const frame = requestAnimationFrame(() => {
+      let target: HTMLElement | null = null;
+      if (hash) {
+        try {
+          target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        } catch {
+          /* Invalid fragments use the top. */
+        }
+      }
+      if (target)
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+      else
+        window.scrollTo({
+          top:
+            navigationType === "POP" ? scrollPositions.get(historyKey) || 0 : 0,
+          behavior: "instant",
+        });
+      document.getElementById("main")?.focus({ preventScroll: true });
     });
-  }
-  async function copy() {
-    if (!prepared) return;
-    try {
-      await navigator.clipboard.writeText(
-        `${prepared.subject}\n\n${prepared.body}`,
-      );
-      setCopied(true);
-      setCopyError(false);
-    } catch {
-      setCopyError(true);
-    }
-  }
-  if (prepared)
-    return (
-      <div className="quote-prepared">
-        <span className="prepared-check">
-          <Check size={25} />
-        </span>
-        <p className="eyebrow">The first step, taken.</p>
-        <h2>
-          Your enquiry
-          <br />
-          is ready.
-        </h2>
-        <p className="body-muted">
-          Review your details below, then open your email app to send them to{" "}
-          {email}. Nothing has been sent yet.
-        </p>
-        <pre className="enquiry-preview">{prepared.body}</pre>
-        <a
-          className="button button-light"
-          href={`mailto:${email}?subject=${encodeURIComponent(prepared.subject)}&body=${encodeURIComponent(prepared.body)}`}
-        >
-          <Mail size={16} />
-          Open email to send
-        </a>
-        <button className="button button-outline" onClick={copy}>
-          {copied ? <Check size={16} /> : <Copy size={16} />}
-          {copied ? "Copied" : "Copy enquiry"}
-        </button>
-        {copyError && (
-          <p className="form-error" role="alert">
-            Select and copy the enquiry above, then email it to {email}.
-          </p>
-        )}
-        <button
-          className="text-link back-to-form"
-          onClick={() => setPrepared(null)}
-        >
-          Edit shipment details
-          <span className="link-line" />
-        </button>
-      </div>
-    );
+    return () => {
+      cancelAnimationFrame(frame);
+      scrollPositions.set(historyKey, window.scrollY);
+    };
+  }, [path, hash, historyKey, navigationType]);
   return (
-    <>
-      <p className="eyebrow">Let’s make your next move.</p>
-      <h2>
-        A route starts
-        <br />
-        with a hello.
-      </h2>
-      <p className="body-muted quote-description">
-        Tell us what you’re moving. We’ll take it from here.
-      </p>
-      <form className="quote-form" onSubmit={prepare}>
-        <div className="form-row">
-          <label>
-            Your name
-            <input
-              name="name"
-              defaultValue={draft.name}
-              autoComplete="name"
-              placeholder="Full name"
-              required
-              maxLength={100}
-            />
-          </label>
-          <label>
-            Email address
-            <input
-              name="email"
-              defaultValue={draft.email}
-              type="email"
-              autoComplete="email"
-              placeholder="you@company.com"
-              required
-              maxLength={150}
-            />
-          </label>
-        </div>
-        <div className="form-row">
-          <label>
-            Company <span className="optional">(optional)</span>
-            <input
-              name="company"
-              defaultValue={draft.company}
-              autoComplete="organization"
-              placeholder="Company name"
-              maxLength={120}
-            />
-          </label>
-          <label>
-            Service
-            <div className="select-wrap">
-              <select
-                name="service"
-                defaultValue={draft.service || "Not sure — please advise"}
-              >
-                <option>Not sure — please advise</option>
-                <option>Air freight</option>
-                <option>Sea freight</option>
-                <option>Road freight</option>
-                <option>Customs clearance</option>
-                <option>Warehousing</option>
-                <option>Project cargo</option>
-              </select>
-              <ChevronDown size={16} />
-            </div>
-          </label>
-        </div>
-        <div className="form-row">
-          <label>
-            Moving from
-            <input
-              name="origin"
-              defaultValue={draft.origin}
-              placeholder="City, country"
-              required
-              maxLength={120}
-            />
-          </label>
-          <label>
-            Moving to
-            <input
-              name="destination"
-              defaultValue={draft.destination}
-              placeholder="City, country"
-              required
-              maxLength={120}
-            />
-          </label>
-        </div>
-        <label>
-          Cargo details
-          <textarea
-            name="cargo"
-            defaultValue={draft.cargo}
-            placeholder="What are you shipping? Include weight, dimensions, and preferred dates if you know them."
-            required
-            rows={3}
-            maxLength={1800}
-          />
-        </label>
-        <p className="form-help">
-          We’ll prepare an email for you to review and send to our team.
-        </p>
-        <button className="button button-light" type="submit">
-          Prepare my enquiry
-        </button>
-      </form>
-    </>
+    <motion.div
+      className="page-frame"
+      initial={reduced ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={reduced ? { opacity: 1 } : { opacity: 0, y: -10 }}
+      transition={{ duration: reduced ? 0 : 0.38, ease }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
 function App({ onHeroReady }: { onHeroReady: () => void }) {
   const [modal, setModal] = useState<Modal>(null);
-  const [motionPaused, setMotionPaused] = useState(false);
+  const scrollEngine = useRef<Lenis | null>(null);
   const reduced = useReducedMotion();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const navigationType = useNavigationType();
+  const pagePath = location.pathname.replace(/\/+$/, "") || "/";
   const { scrollYProgress } = useScroll();
   useEffect(() => {
     if (reduced) return;
@@ -1190,12 +831,30 @@ function App({ onHeroReady }: { onHeroReady: () => void }) {
       anchors: { offset: -95 },
       autoRaf: true,
     });
-    return () => lenis.destroy();
+    scrollEngine.current = lenis;
+    return () => {
+      lenis.destroy();
+      scrollEngine.current = null;
+    };
   }, [reduced]);
-  const openQuote = () => setModal({ type: "quote" });
+  useEffect(() => {
+    scrollEngine.current?.reset();
+  }, [location.key]);
+  useEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+  useEffect(() => {
+    setModal(null);
+    if (location.pathname !== "/") onHeroReady();
+  }, [location.pathname, onHeroReady]);
+  const openQuote = () => navigate("/booking");
   return (
-    <div className={`site-shell${motionPaused ? " motion-paused" : ""}`}>
-      <SilkBackground paused={motionPaused} />
+    <div className="site-shell">
+      <SilkBackground />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -1203,81 +862,104 @@ function App({ onHeroReady }: { onHeroReady: () => void }) {
         className="scroll-progress"
         style={{ scaleX: scrollYProgress }}
       />
-      <Header onQuote={openQuote} />
-      <main id="main">
-        <Hero
-          onQuote={openQuote}
-          onGallery={() => setModal({ type: "gallery" })}
-          paused={motionPaused}
-          onToggleMotion={() => setMotionPaused((value) => !value)}
-          onReady={onHeroReady}
-        />
-        <div
-          className="brand-strip"
-          aria-label="Reach. Resolve. Revolutionize."
-        >
-          <div className="brand-strip-track" aria-hidden="true">
-            {Array.from({ length: 4 }, (_, i) => (
-              <span key={i}>
-                REACH <span className="strip-symbol">✳</span> RESOLVE{" "}
-                <span className="strip-symbol">✳</span> REVOLUTIONIZE{" "}
-                <span className="strip-symbol">✳</span>
-              </span>
-            ))}
-          </div>
-        </div>
-        <Approach />
-        <Services
-          onSelect={(service) => setModal({ type: "service", service })}
-        />
-        <ShipmentJourney paused={motionPaused} />
-        <Network onQuote={openQuote} paused={motionPaused} />
-        <Tracking paused={motionPaused} />
-        <PromiseSection />
-        <FAQ />
-        <Contact onQuote={openQuote} />
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <AnimatePresence mode="wait">
+          <PageFrame
+            key={pagePath}
+            path={pagePath}
+            hash={location.hash}
+            historyKey={location.key}
+            navigationType={navigationType}
+          >
+            <Routes location={location}>
+              <Route
+                path="/"
+                element={
+                  <>
+                    <Hero onReady={onHeroReady} />
+                    <div
+                      className="brand-strip"
+                      aria-label="Reach. Resolve. Revolutionize."
+                    >
+                      <div className="brand-strip-track" aria-hidden="true">
+                        {Array.from({ length: 4 }, (_, i) => (
+                          <span key={i}>
+                            REACH <span className="strip-symbol">✳</span>{" "}
+                            RESOLVE <span className="strip-symbol">✳</span>{" "}
+                            REVOLUTIONIZE{" "}
+                            <span className="strip-symbol">✳</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <Approach />
+                    <SelectedFreight />
+                    <Services />
+                    <StatsBand />
+                    <PromiseSection />
+                    <ClientTestimonials />
+                    <Network onQuote={openQuote} />
+                    <Tracking />
+                    <FAQ />
+                    <ContactBanner />
+                  </>
+                }
+              />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/:slug" element={<ServiceDetailPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/booking" element={<BookingPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route
+                path="/gallery"
+                element={
+                  <GalleryPage
+                    onOpen={(index) => setModal({ type: "gallery", index })}
+                  />
+                }
+              />
+              <Route
+                path="/network"
+                element={
+                  <>
+                    <PageHeading
+                      label="Dubai roots. Global reach."
+                      title="A world of connections."
+                      description="From the Gulf to the world’s trading gateways, we bring the right people and routes together for your cargo."
+                    />
+                    <Network onQuote={openQuote} />
+                    <ContactBanner />
+                  </>
+                }
+              />
+              <Route
+                path="/tracking"
+                element={
+                  <>
+                    <PageHeading
+                      label="Stay connected to your cargo"
+                      title="Every shipment. In view."
+                      description="Have your booking reference ready. Our team can check your shipment file and share the latest confirmed details."
+                    />
+                    <Tracking />
+                    <ContactBanner />
+                  </>
+                }
+              />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </PageFrame>
+        </AnimatePresence>
       </main>
+      <SiteFooter />
       {modal && (
         <Dialog
-          title={
-            modal.type === "quote"
-              ? "Request a freight quote"
-              : modal.type === "gallery"
-                ? "Routeco image gallery"
-                : modal.service.title
-          }
+          title="Routeco image gallery"
           onClose={() => setModal(null)}
-          wide={modal.type === "gallery"}
+          wide
         >
-          {modal.type === "quote" ? (
-            <QuoteForm />
-          ) : modal.type === "gallery" ? (
-            <EditorialGallery />
-          ) : (
-            <div className="service-modal">
-              <img
-                src={modal.service.image.src}
-                alt={modal.service.image.alt}
-                width={modal.service.image.width}
-                height={modal.service.image.height}
-                tabIndex={0}
-              />
-              <p className="eyebrow">{modal.service.tag}</p>
-              <h2>{modal.service.title}</h2>
-              <p className="body-muted">{modal.service.detail}</p>
-              <ul>
-                {modal.service.features.map((f) => (
-                  <li key={f}>
-                    <Check size={16} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <button className="button button-light" onClick={openQuote}>
-                Discuss your shipment
-              </button>
-            </div>
-          )}
+          <EditorialGallery initialIndex={modal.index} />
         </Dialog>
       )}
     </div>

@@ -56,11 +56,6 @@
 .silk-background:has(canvas[data-renderer="fallback"]) {
   background: linear-gradient(145deg, #4b4b4b 0%, #555555 50%, #4e4e4e 100%);
 }
-.motion-paused .brand-strip-track,
-.motion-paused .hub-pulse,
-.motion-paused .scroll-line::after {
-  animation-play-state: paused;
-}
 
 /* A still cinematic image and lower-anchored content reproduce the reference's opening. */
 .hero-reference {
@@ -157,10 +152,6 @@
 .hero-reference .gallery-ring {
   width: 26px;
   height: 26px;
-}
-.hero-reference .playback-control:disabled {
-  cursor: default;
-  opacity: 0.7;
 }
 .brand-strip {
   background: #77777755;
@@ -398,11 +389,6 @@
     font-size: 0.6875rem;
     margin-left: auto;
     gap: 7px;
-  }
-  .hero-reference .playback-control {
-    font-size: 0.625rem;
-    min-height: 32px;
-    padding-top: 0;
   }
   .hero-reference .scroll-link {
     font-size: 0.625rem;

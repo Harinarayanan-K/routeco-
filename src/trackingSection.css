@@ -62,13 +62,7 @@
   gap: 16px;
 }
 .tracking-visual .delivery-caption > span {
-  max-width: 230px;
-}
-.tracking-visual .delivery-motion-control {
-  flex-shrink: 0;
-  font-size: 0.875rem;
-  color: #dedede;
-  min-height: 40px;
+  max-width: none;
 }
 .tracking .tracking-form-wrap {
   grid-area: form;
@@ -214,7 +208,6 @@
   .tracking-visual .delivery-scene { max-height: 225px; }
   .tracking-visual .delivery-caption { font-size: 0.8125rem; flex-wrap: wrap; gap: 0; }
   .tracking-visual .delivery-caption > span { max-width: none; }
-  .tracking-visual .delivery-motion-control { padding-left: 0; min-height: 38px; }
   .tracking .tracking-form-wrap { padding: 24px; }
   .tracking .tracking-input { padding: 0 13px; gap: 10px; }
   .tracking .tracking-result { padding: 17px; }

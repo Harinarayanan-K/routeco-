@@ -32,18 +32,6 @@
   font-size: 0.8125rem;
   line-height: 1.6;
 }
-.delivery-motion-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 0 8px 8px;
-  min-height: 35px;
-  font-size: 0.875rem;
-  color: #d3d3d3;
-  white-space: nowrap;
-}
-.delivery-motion-control:is(:hover, :focus-visible) { color: #fff; }
-.delivery-motion-control:disabled { cursor: default; opacity: 0.65; }
 @keyframes delivery-ride {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-1.5px); }
@@ -60,7 +48,6 @@
 }
 @media (max-width: 600px) {
   .delivery-caption { flex-wrap: wrap; gap: 6px; }
-  .delivery-motion-control { padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .delivery-illustration * { animation: none !important; }

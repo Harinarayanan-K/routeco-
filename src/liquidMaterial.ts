@@ -121,12 +121,21 @@ function blendLab(a: Color, b: Color, t: number): Color {
     hue = ha + delta * t;
   return [mix(a[0], b[0], t), chroma * Math.cos(hue), chroma * Math.sin(hue)];
 }
-export function createLiquidPalette(): Uint8Array {
-  const colors: Color[] = [
-    [78, 78, 78],
-    [108, 108, 108],
-    [78, 78, 78],
-  ];
+export function createLiquidPalette(
+  theme: "gray" | "black" = "gray",
+): Uint8Array {
+  const colors: Color[] =
+    theme === "black"
+      ? [
+          [4, 4, 5],
+          [52, 52, 58],
+          [4, 4, 5],
+        ]
+      : [
+          [78, 78, 78],
+          [108, 108, 108],
+          [78, 78, 78],
+        ];
   const labs = colors.map((color) =>
     toLab(color.map((channel) => (channel / 255) ** 2.2) as Color),
   );

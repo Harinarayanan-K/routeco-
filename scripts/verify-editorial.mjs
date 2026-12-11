@@ -3,86 +3,167 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 await mkdir("artifacts", { recursive: true });
 const baseURL = process.env.ROUTECO_TEST_URL || "http://127.0.0.1:5173";
-const browser = await chromium.launch({ channel: process.env.ROUTECO_BROWSER_CHANNEL || "chrome", headless: true });
+const browser = await chromium.launch({
+  channel: process.env.ROUTECO_BROWSER_CHANNEL || "chrome",
+  headless: true,
+});
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 1000 },
+  });
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(baseURL, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  const card = page.getByRole("button", { name: "Explore Air freight", exact: true });
+  const card = page.getByRole("link", {
+    name: "Explore Air freight",
+    exact: true,
+  });
   await card.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(800);
-  assert.equal(await card.locator(".service-tag").evaluate(el => getComputedStyle(el).opacity), "0");
+  assert.equal(await card.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(1)",
+    "Service photography should start fully black and white");
+  assert.equal(
+    await card
+      .locator(".service-tag")
+      .evaluate((el) => getComputedStyle(el).opacity),
+    "0",
+  );
   await card.hover();
   await page.waitForTimeout(850);
-  assert.equal(await card.locator(".service-tag").evaluate(el => getComputedStyle(el).opacity), "1");
-  const hovered = await card.locator("img").evaluate(el => {
+  assert.equal(
+    await card
+      .locator(".service-tag")
+      .evaluate((el) => getComputedStyle(el).opacity),
+    "1",
+  );
+  const hovered = await card.locator("img").evaluate((el) => {
     const style = getComputedStyle(el);
     return { filter: style.filter, scale: new DOMMatrix(style.transform).a };
   });
   assert.equal(hovered.filter, "grayscale(0)");
-  assert.ok(hovered.scale > 1 && hovered.scale <= 1.03);
-  await page.screenshot({path: "artifacts/editorial-services-hover.png"});
+  assert.ok(hovered.scale > 1 && hovered.scale <= 1.04);
+  await page.screenshot({ path: "artifacts/editorial-services-hover.png" });
   await page.mouse.move(0, 0);
   await card.focus();
   await page.waitForTimeout(800);
-  assert.equal(await card.locator(".service-tag").evaluate(el => getComputedStyle(el).opacity), "1",
-    "Keyboard focus should reveal the same caption as hover");
-  await card.evaluate(el => el.blur());
+  assert.equal(await card.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(0)",
+    "Keyboard focus should reveal the photograph’s original color");
+  assert.equal(
+    await card
+      .locator(".service-tag")
+      .evaluate((el) => getComputedStyle(el).opacity),
+    "1",
+    "Keyboard focus should reveal the same caption as hover",
+  );
+  await card.evaluate((el) => el.blur());
+  await page.waitForTimeout(850);
+  assert.equal(await card.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(1)",
+    "The photograph should return to black and white after interaction");
 
-  const stages = ["Collection", "Transport", "Customs", "Delivery"];
-  const layout = page.locator(".journey-layout");
-  const visual = page.locator(".journey-visual");
-  let stickyTop;
-  for (let index = 0; index < stages.length; index++) {
-    await page.locator(`#journey-${index}`).evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await page.waitForTimeout(950);
-    assert.equal(await layout.getAttribute("data-stage"), stages[index], "Scrolling should select the corresponding shipment stage");
-    assert.equal(await page.locator(".journey-navigation [aria-current=step]").textContent(), stages[index]);
-    const currentImage = page.locator('.journey-media > img[aria-hidden="false"]');
-    assert.equal(await currentImage.evaluate(el => getComputedStyle(el).opacity), "1");
-    assert.ok(await currentImage.evaluate(el => el.naturalWidth > 0));
-    const top = (await visual.boundingBox()).y;
-    if (index === 1) stickyTop = top;
-    if (index === 2) assert.ok(Math.abs(top - stickyTop) < 2, "The story image should stay in place as its stages scroll");
-    await page.screenshot({path: `artifacts/journey-stage-${index}.png`});
+  assert.equal(
+    await page.locator(".shipment-journey, .journey-layout").count(),
+    0,
+    "The removed shipment journey must not render on the homepage",
+  );
+  const testimonials = page.locator("#testimonials");
+  await testimonials.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1400);
+  assert.ok(
+    await page
+      .getByRole("heading", { name: "Clients, quoted", exact: true })
+      .isVisible(),
+  );
+  const cards = testimonials.locator(".testimonial-card");
+  assert.equal(await cards.count(), 3);
+  const desktopBounds = await cards.evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().toJSON()),
+  );
+  assert.ok(
+    desktopBounds.every(
+      (bounds) => Math.abs(bounds.y - desktopBounds[0].y) < 1,
+    ),
+    "Desktop testimonials should share one row",
+  );
+  assert.ok(Math.abs(desktopBounds[0].width - 410.67) < 1);
+  assert.ok(Math.abs(desktopBounds[1].x - desktopBounds[0].right - 24) < 1);
+  assert.equal(
+    await testimonials
+      .locator(".testimonial-avatar")
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().width),
+    44,
+  );
+  if ((await testimonials.getAttribute("data-content")) === "placeholder") {
+    assert.match(
+      await testimonials.textContent(),
+      /Awaiting approved client testimonials/,
+    );
+    assert.equal(
+      await testimonials.getByLabel(/Client testimonial placeholder/).count(),
+      3,
+    );
   }
-  await page.getByRole("navigation", {name: "Shipment journey stages"}).getByRole("button", {name: "Transport", exact: true}).click();
-  await page.waitForTimeout(1600);
-  assert.equal(await layout.getAttribute("data-stage"), "Transport", "Stage navigation should move to the matching story");
-  const progress = await page.locator(".journey-rail > span").evaluate(el => new DOMMatrix(getComputedStyle(el).transform).d);
-  assert.ok(progress > 0.2 && progress < 0.5, "The drawn line should follow progress through the shipment");
-
-  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
-  mobile.on("pageerror", error => errors.push(error.message));
-  await mobile.goto(baseURL, {waitUntil: "networkidle"});
-  assert.equal(await mobile.locator(".journey-visual").isVisible(), false);
-  assert.equal(await mobile.locator(".journey-step-photo").count(), 4);
-  for (let index = 0; index < stages.length; index++) {
-    const photo = mobile.locator(`#journey-${index} .journey-step-photo`);
-    await photo.scrollIntoViewIfNeeded();
-    assert.ok(await photo.isVisible());
-    await photo.evaluate(el => el.decode());
+  if ((await testimonials.getAttribute("data-content")) === "demo") {
+    assert.match(await testimonials.textContent(), /Demo feedback — fictional clients and portraits/);
+    const portraits = testimonials.locator(".testimonial-avatar img");
+    assert.equal(await portraits.count(), 3, "Each demo card should have a portrait");
+    for (const portrait of await portraits.all()) {
+      await portrait.evaluate(image => image.decode());
+      assert.equal(await portrait.evaluate(image => getComputedStyle(image).filter), "grayscale(1)",
+        "Demo portraits should remain black and white");
+    }
+    assert.equal(await testimonials.getByLabel(/Demo feedback from/).count(), 3);
   }
-  await mobile.locator("#journey-1").scrollIntoViewIfNeeded();
-  await mobile.screenshot({path: "artifacts/journey-mobile.png"});
-  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  assert.equal(await mobile.locator(".service-tag").first().evaluate(el => getComputedStyle(el).opacity), "1",
-    "Touch visitors should see service captions without hover");
-
-  await page.bringToFront();
-  await page.emulateMedia({reducedMotion: "reduce"});
-  await page.getByRole("navigation", {name: "Shipment journey stages"}).getByRole("button", {name: "Customs", exact: true}).click();
-  await page.waitForTimeout(200);
-  assert.equal(await layout.getAttribute("data-stage"), "Customs");
-  const reducedImage = await page.locator('.journey-media > img[aria-hidden="false"]').evaluate(el => {
-    const style = getComputedStyle(el);
-    return { opacity: style.opacity, transform: new DOMMatrix(style.transform).a };
+  await page.screenshot({ path: "artifacts/clients-quoted-desktop.png" });
+  const mobile = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: "reduce",
   });
-  assert.equal(reducedImage.opacity, "1");
-  assert.equal(reducedImage.transform, 1);
+  mobile.on("pageerror", (error) => errors.push(error.message));
+  await mobile.goto(baseURL, { waitUntil: "networkidle" });
+  assert.equal(
+    await mobile.locator(".shipment-journey, .journey-layout").count(),
+    0,
+  );
+  const mobileSection = mobile.locator("#testimonials");
+  await mobileSection.scrollIntoViewIfNeeded();
+  await mobile.waitForTimeout(1400);
+  const mobileCards = mobileSection.locator(".testimonial-card");
+  const mobileBounds = await mobileCards.evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().toJSON()),
+  );
+  assert.equal(mobileBounds[0].width, 350);
+  assert.ok(mobileBounds[1].y >= mobileBounds[0].bottom + 23);
+  assert.equal(
+    await mobile.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    ),
+    true,
+  );
+  assert.equal(
+    await mobile
+      .locator(".service-tag")
+      .first()
+      .evaluate((el) => getComputedStyle(el).opacity),
+    "1",
+    "Touch visitors should see service captions without hover",
+  );
+  assert.equal(
+    await mobileSection.locator(".reveal-character").count(),
+    0,
+    "Reduced motion should show the testimonial heading as static text",
+  );
+  await mobile.screenshot({ path: "artifacts/clients-quoted-mobile.png" });
   assert.deepEqual(errors, []);
-  console.log("PASS: service hover and keyboard captions, subtle zoom, four scrolling journey stages, sticky imagery, stage navigation, progress line, mobile imagery, and reduced motion.");
-} finally { await browser.close(); }
+  console.log(
+    "PASS: service hover and keyboard captions, subtle zoom, removed shipment journey, reference-sized testimonial grid and avatars, honest content status, mobile stacking, and reduced motion.",
+  );
+} finally {
+  await browser.close();
+}

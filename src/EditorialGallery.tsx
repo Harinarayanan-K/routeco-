@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { editorialCollection } from "./editorialMedia";
 
-export default function EditorialGallery() {
-  const [index, setIndex] = useState(0);
+export default function EditorialGallery({
+  initialIndex = 0,
+}: {
+  initialIndex?: number;
+}) {
+  const [index, setIndex] = useState(initialIndex);
   const image = editorialCollection[index];
   const move = (direction: number) =>
     setIndex(

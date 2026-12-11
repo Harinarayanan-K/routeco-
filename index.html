@@ -1,9 +1,17 @@
 <!doctype html>
-<html lang="en" class="is-initial-loading">
+<html lang="en" class="is-initial-loading" data-theme="gray">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4c4c4c" />
+    <script>
+      (() => {
+        let theme = "gray";
+        try { if (localStorage.getItem("routeco-theme") === "black") theme = "black"; } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "black" ? "#060607" : "#4c4c4c");
+      })();
+    </script>
     <meta
       name="description"
       content="Your ambition. In motion. Air, sea and road freight, customs clearance and warehousing from Dubai to the world. Meet Routeco Shipping L.L.C."
@@ -38,6 +46,7 @@
         opacity: 1; transition: opacity 0.35s ease;
       }
       #initial-loader.is-leaving { opacity: 0; pointer-events: none; }
+      html[data-theme="black"], html[data-theme="black"] #initial-loader { background: #060607; }
       .initial-loader-content { text-align: center; }
       .initial-loader-icon { position: relative; width: 100px; height: 100px; margin: 0 auto 24px; }
       .initial-loader-icon img {

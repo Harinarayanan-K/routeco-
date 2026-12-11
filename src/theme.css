@@ -24,10 +24,10 @@
 
 /* Keep the hero media clear, with a light lower veil for silver lettering. */
 .site-shell .hero-reference .hero-poster {
-  filter: brightness(1.12);
+  filter: grayscale(1) brightness(1.12);
 }
 .site-shell .hero-reference:is(:hover, :focus-within) .hero-poster {
-  filter: brightness(1.12);
+  filter: grayscale(0) brightness(1.12);
 }
 .hero-reference .hero-shade {
   background:
@@ -118,20 +118,28 @@
 .editorial-gallery-stage { background: #383838; }
 .editorial-gallery-caption .eyebrow, .editorial-gallery-count { color: #e5e5e5; }
 
-/* Restrained color at rest, full color on interaction. */
+/* Monochrome photography at rest; reveal the original color on interaction. */
 .service-image > img, .journey-media > img, .journey-step-photo,
 .service-modal > img, .editorial-gallery-stage > img,
 .editorial-gallery-thumbnails button img, .contact > img {
-  filter: grayscale(0.2);
+  filter: grayscale(1);
 }
 .service-card-button:focus-visible .service-image > img,
-.service-modal > img:focus-visible, .editorial-gallery-stage > img:focus-visible {
+.service-modal > img:focus-visible, .editorial-gallery-stage > img:focus-visible,
+.contact:focus-within > img {
   filter: grayscale(0);
 }
 @media (hover: hover) and (pointer: fine) {
   .service-card-button:hover .service-image > img,
   .service-modal > img:hover, .editorial-gallery-stage > img:hover,
   .editorial-gallery-thumbnails button:hover img, .contact:hover > img {
+    filter: grayscale(0);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .editorial-gallery-stage > img,
+  .editorial-gallery-thumbnails button img,
+  .contact > img {
     filter: grayscale(0);
   }
 }

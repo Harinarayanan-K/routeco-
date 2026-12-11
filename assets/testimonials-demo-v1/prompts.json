@@ -1,0 +1,27 @@
+{
+  "mode": "built-in image_gen",
+  "purpose": "Fictional black-and-white portraits for clearly labeled demo testimonials",
+  "prompts": [
+    {
+      "id": "alex-morgan",
+      "description": "a fictional man in his early forties, short slightly wavy hair, clean shaven, dark open-collar shirt",
+      "prompt": "Use case: photorealistic-natural. Asset type: small circular testimonial avatar on a demo logistics website. Primary request: a photorealistic BLACK AND WHITE studio portrait of a fictional man in his early forties, short slightly wavy hair, clean shaven, dark open-collar shirt. Head and shoulders, centered face looking towards the camera, relaxed and approachable expression, natural skin texture. Neutral medium-gray studio background, soft side-window light with gentle shadow, restrained editorial photography. Square composition, generous margin above hair and at both sides so it crops cleanly into a circle. Grayscale only, no colored tint. One person only. This is a fictional model for visibly labeled demo feedback, not a real client or public figure. No text, logo, border, collage, or watermark.",
+      "savedOriginal": "assets/testimonials-demo-v1/demo-alex-morgan.png",
+      "websiteAvatar": "public/images/testimonials/demo-alex-morgan.jpg"
+    },
+    {
+      "id": "samira-khan",
+      "description": "a fictional woman in her late thirties, shoulder-length dark hair, simple dark blouse",
+      "prompt": "Use case: photorealistic-natural. Asset type: small circular testimonial avatar on a demo logistics website. Primary request: a photorealistic BLACK AND WHITE studio portrait of a fictional woman in her late thirties, shoulder-length dark hair, simple dark blouse. Head and shoulders, centered face looking towards the camera, relaxed and approachable expression, natural skin texture. Neutral medium-gray studio background, soft side-window light with gentle shadow, restrained editorial photography. Square composition, generous margin above hair and at both sides so it crops cleanly into a circle. Grayscale only, no colored tint. One person only. This is a fictional model for visibly labeled demo feedback, not a real client or public figure. No text, logo, border, collage, or watermark.",
+      "savedOriginal": "assets/testimonials-demo-v1/demo-samira-khan.png",
+      "websiteAvatar": "public/images/testimonials/demo-samira-khan.jpg"
+    },
+    {
+      "id": "daniel-reed",
+      "description": "a fictional man in his late forties, closely cropped hair and a short neat beard, simple dark knit shirt",
+      "prompt": "Use case: photorealistic-natural. Asset type: small circular testimonial avatar on a demo logistics website. Primary request: a photorealistic BLACK AND WHITE studio portrait of a fictional man in his late forties, closely cropped hair and a short neat beard, simple dark knit shirt. Head and shoulders, centered face looking towards the camera, relaxed and approachable expression, natural skin texture. Neutral medium-gray studio background, soft side-window light with gentle shadow, restrained editorial photography. Square composition, generous margin above hair and at both sides so it crops cleanly into a circle. Grayscale only, no colored tint. One person only. This is a fictional model for visibly labeled demo feedback, not a real client or public figure. No text, logo, border, collage, or watermark.",
+      "savedOriginal": "assets/testimonials-demo-v1/demo-daniel-reed.png",
+      "websiteAvatar": "public/images/testimonials/demo-daniel-reed.jpg"
+    }
+  ]
+}
