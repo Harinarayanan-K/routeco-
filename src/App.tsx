@@ -280,11 +280,13 @@ function Hero({
   onGallery,
   paused,
   onToggleMotion,
+  onReady,
 }: {
   onQuote: () => void;
   onGallery: () => void;
   paused: boolean;
   onToggleMotion: () => void;
+  onReady: () => void;
 }) {
   const target = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -301,7 +303,7 @@ function Hero({
         className="hero-media"
         style={{ y: reduced ? 0 : mediaY, scale: reduced ? 1 : mediaScale }}
       >
-        <HeroFilm paused={paused} />
+        <HeroFilm paused={paused} onReady={onReady} />
       </motion.div>
       <div className="hero-shade" />
       <motion.div
@@ -1175,7 +1177,7 @@ function QuoteForm() {
   );
 }
 
-function App() {
+function App({ onHeroReady }: { onHeroReady: () => void }) {
   const [modal, setModal] = useState<Modal>(null);
   const [motionPaused, setMotionPaused] = useState(false);
   const reduced = useReducedMotion();
@@ -1208,6 +1210,7 @@ function App() {
           onGallery={() => setModal({ type: "gallery" })}
           paused={motionPaused}
           onToggleMotion={() => setMotionPaused((value) => !value)}
+          onReady={onHeroReady}
         />
         <div
           className="brand-strip"

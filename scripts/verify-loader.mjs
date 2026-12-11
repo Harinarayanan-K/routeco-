@@ -7,8 +7,12 @@ const browser = await chromium.launch({channel: process.env.ROUTECO_BROWSER_CHAN
 try {
   const page = await browser.newPage({viewport: {width: 1440, height: 900}});
   const errors = [];
+  const imageRequests = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.route("**/images/editorial-v3/hero-film-v5.jpg", async route => {
+  page.on("request", request => {
+    if (request.url().includes("/images/editorial-v3/hero-film-v5.jpg")) imageRequests.push(request.url());
+  });
+  await page.route("**/videos/hero-truck.mp4", async route => {
     await new Promise(resolve => setTimeout(resolve, 900));
     await route.continue();
   });
@@ -23,6 +27,12 @@ try {
     "The loading ring should rotate before the site opens");
   await page.screenshot({path: "artifacts/routeco-initial-loader.png"});
   await page.locator("#initial-loader").waitFor({state: "detached", timeout: 5000});
+  await page.waitForFunction(() => {
+    const video = document.querySelector(".hero-video");
+    return video?.readyState >= 2 && !video.paused && video.currentTime > 0;
+  });
+  assert.equal(await page.locator(".hero-poster").count(), 0, "The video must appear without a still-image flash");
+  assert.deepEqual(imageRequests, [], "The still image must not compete with the hero video during startup");
   assert.ok(await page.locator("h1").isVisible());
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains("is-initial-loading")), false);
   await page.getByRole("button", {name: "Get a quote", exact: true}).click();
@@ -39,22 +49,45 @@ try {
   assert.equal(await reduced.locator(".initial-loader-orbit").evaluate(el => getComputedStyle(el).animationName), "none");
   await reduced.screenshot({path: "artifacts/routeco-initial-loader-mobile.png"});
   await reduced.locator("#initial-loader").waitFor({state: "detached", timeout: 5000});
+  assert.equal(await reduced.locator(".hero-video").count(), 0);
+  assert.ok(await reduced.locator(".hero-poster").evaluate(el => el.naturalWidth > 0));
   assert.equal(await reduced.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
   const slow = await browser.newPage({viewport: {width: 1440, height: 900}});
   let release;
   const heldHero = new Promise(resolve => { release = resolve; });
-  await slow.route("**/images/editorial-v3/hero-film-v5.jpg", async route => {
+  await slow.route("**/videos/hero-truck.mp4", async route => {
     await heldHero;
     await route.continue();
   });
   await slow.goto(baseURL, {waitUntil: "domcontentloaded"});
   await slow.locator("#initial-loader").waitFor({state: "detached", timeout: 4500});
-  assert.equal(await slow.locator(".hero-poster").evaluate(el => el.naturalWidth), 0,
-    "The deadline should open the site even while the hero request is stalled");
+  assert.equal(await slow.locator(".hero-video").evaluate(el => el.readyState), 0,
+    "The deadline should open the site even while the video request is stalled");
+  assert.equal(await slow.locator(".hero-poster").count(), 0,
+    "A slow video must not briefly show an unrelated still image");
   await slow.getByRole("button", {name: "Get a quote", exact: true}).click();
   assert.ok(await slow.getByRole("dialog").isVisible());
   release();
+  await slow.waitForFunction(() => document.querySelector(".hero-video")?.readyState >= 2);
+
+  const failed = await browser.newPage({viewport: {width: 1440, height: 900}});
+  await failed.route("**/videos/hero-truck.mp4", route => route.abort());
+  await failed.goto(baseURL, {waitUntil: "domcontentloaded"});
+  await failed.locator("#initial-loader").waitFor({state: "detached", timeout: 5000});
+  assert.equal(await failed.locator(".hero-video").count(), 0);
+  assert.ok(await failed.locator(".hero-poster").evaluate(el => el.naturalWidth > 0),
+    "A failed video must load the still-image fallback");
+
+  const blocked = await browser.newPage({viewport: {width: 1440, height: 900}});
+  await blocked.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException("Autoplay blocked", "NotAllowedError"));
+  });
+  await blocked.goto(baseURL, {waitUntil: "domcontentloaded"});
+  await blocked.locator("#initial-loader").waitFor({state: "detached", timeout: 5000});
+  assert.equal(await blocked.locator(".hero-video").count(), 0);
+  assert.ok(await blocked.locator(".hero-poster").evaluate(el => el.naturalWidth > 0),
+    "Blocked autoplay must load the still-image fallback");
 
   const linked = await browser.newPage({viewport: {width: 1440, height: 900}, reducedMotion: "reduce"});
   await linked.goto(`${baseURL}/#network`, {waitUntil: "networkidle"});
@@ -62,5 +95,5 @@ try {
   const networkTop = await linked.locator("#network").evaluate(el => el.getBoundingClientRect().top);
   assert.ok(networkTop >= 0 && networkTop < 160, "Direct section links should still open the intended section");
   assert.deepEqual(errors, []);
-  console.log("PASS: visible animated brand loader, clean dismissal, usable page, mobile/reduced motion, bounded slow-asset fallback, and direct section links.");
+  console.log("PASS: video-first loading without image requests, animated loader, bounded slow-video startup, reduced motion, failed-video and blocked-autoplay fallbacks, usable page, and direct section links.");
 } finally { await browser.close(); }

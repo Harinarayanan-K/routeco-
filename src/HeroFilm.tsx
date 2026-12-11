@@ -17,8 +17,8 @@ function subscribePreference(onChange: () => void) {
   };
 }
 
-/** The poster remains underneath the film, including when autoplay is unavailable. */
-export default function HeroFilm({ paused }: { paused: boolean }) {
+/** Load the film first; request the still image only when playback is unavailable. */
+export default function HeroFilm({ paused, onReady }: { paused: boolean; onReady: () => void }) {
   const container = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const playRequested = useRef(false);
@@ -53,8 +53,11 @@ export default function HeroFilm({ paused }: { paused: boolean }) {
       void node.play().then(() => {
         // A pending play promise must not restart a paused or offscreen film.
         if (!playRequested.current) node.pause();
-      }).catch(() => {
-        if (active) setReady(false);
+      }).catch((error: unknown) => {
+        if (active && !(error instanceof DOMException && error.name === "AbortError")) {
+          setReady(false);
+          setFailed(true);
+        }
       });
     } else node.pause();
     return () => { active = false; playRequested.current = false; node.pause(); };
@@ -62,12 +65,14 @@ export default function HeroFilm({ paused }: { paused: boolean }) {
 
   return (
     <div className="hero-film" ref={container} data-motion={playing ? "running" : "paused"}>
-      <img className="hero-poster" src={editorialImages.hero.src}
+      {!enabled && <img className="hero-poster" src={editorialImages.hero.src}
         alt={editorialImages.hero.alt} fetchPriority="high"
-        width={editorialImages.hero.width} height={editorialImages.hero.height} />
+        width={editorialImages.hero.width} height={editorialImages.hero.height}
+        onLoad={onReady} onError={onReady} />}
       {enabled && <video ref={video} className="hero-video" data-ready={ready}
-        src={heroFilm.src!} poster={editorialImages.hero.src}
-        muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}
+        src={heroFilm.src!}
+        muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}
+        onLoadedData={() => { setReady(true); onReady(); }}
         onPlaying={() => setReady(true)}
         onError={() => { setReady(false); setFailed(true); }} />}
     </div>

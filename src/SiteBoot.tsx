@@ -1,31 +1,29 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import App from "./App";
-import { editorialImages } from "./editorialMedia";
 
 /** Coordinate the initial icon with critical media, then begin the hero entrance. */
 export default function SiteBoot() {
-  const [ready, setReady] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [mediaReady, setMediaReady] = useState(false);
+  const onHeroReady = useCallback(() => setMediaReady(true), []);
   useEffect(() => {
     let cancelled = false;
     let minimumTimer: ReturnType<typeof setTimeout>;
     let deadlineTimer: ReturnType<typeof setTimeout>;
-    const hero = new Image();
-    hero.src = editorialImages.hero.src;
     const criticalAssets = Promise.allSettled([
-      hero.decode(),
       document.fonts.load('400 16px "Michroma"'),
       document.fonts.load('400 16px "Lato"'),
     ]);
     // Slow or unavailable assets must never trap the visitor in the loader.
-    const deadline = new Promise<void>(resolve => {
-      deadlineTimer = setTimeout(resolve, 2000);
-    });
-    void Promise.race([criticalAssets, deadline]).then(() => {
-      clearTimeout(deadlineTimer);
+    deadlineTimer = setTimeout(() => {
+      setMounted(true);
+      setMediaReady(true);
+    }, 2000);
+    void criticalAssets.then(() => {
       if (cancelled) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const minimum = reduce ? 0 : Math.max(0, 480 - performance.now());
-      minimumTimer = setTimeout(() => { if (!cancelled) setReady(true); }, minimum);
+      minimumTimer = setTimeout(() => { if (!cancelled) setMounted(true); }, minimum);
     });
     return () => {
       cancelled = true;
@@ -35,7 +33,7 @@ export default function SiteBoot() {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!mounted || !mediaReady) return;
     const loader = document.getElementById("initial-loader");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const frame = requestAnimationFrame(() => {
@@ -55,7 +53,7 @@ export default function SiteBoot() {
       cancelAnimationFrame(frame);
       clearTimeout(removal);
     };
-  }, [ready]);
+  }, [mounted, mediaReady]);
 
-  return ready ? <App /> : null;
+  return mounted ? <App onHeroReady={onHeroReady} /> : null;
 }
