@@ -190,7 +190,8 @@ try {
     foldMin = Math.min(foldMin, folds.data[offset]);
     foldMax = Math.max(foldMax, folds.data[offset]);
   }
-  assert.ok(foldMax - foldMin <= 8, "Moving folds should retain their low contrast");
+  assert.ok(foldMax - foldMin >= 7 && foldMax - foldMin <= 14,
+    "Moving folds should be visible while retaining soft contrast");
 
   // Isolate pattern and timing from the client's intentional palette change.
   // Temporarily apply the original fixture palette only inside this test browser.
