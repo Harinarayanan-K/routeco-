@@ -57,7 +57,7 @@
   background: linear-gradient(145deg, #4b4b4b 0%, #555555 50%, #4e4e4e 100%);
 }
 
-/* A still cinematic image and lower-anchored content reproduce the reference's opening. */
+/* Cinematic media and lower-anchored content reproduce the reference's opening. */
 .hero-reference {
   background: var(--page-gray);
   min-height: max(720px, 100svh);
@@ -71,11 +71,6 @@
 }
 .hero-reference .hero-media {
   inset: -5% 0;
-}
-.hero-reference .hero-poster {
-  object-position: 58% 50%;
-  filter: grayscale(1) brightness(1.02);
-  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-reference .hero-shade {
   background:
@@ -194,9 +189,6 @@
 .service-modal > img:focus-visible {
   filter: grayscale(0);
 }
-.hero-reference:focus-within .hero-poster {
-  filter: grayscale(0) brightness(1.02);
-}
 :is(.button-light, .button-outline):focus-visible {
   background: var(--hover-accent);
   border-color: var(--hover-accent);
@@ -221,9 +213,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-reference:hover .hero-poster {
-    filter: grayscale(0) brightness(1.02);
-  }
   :is(.button-light, .button-outline):hover {
     background: var(--hover-accent);
     border-color: var(--hover-accent);
@@ -315,10 +304,6 @@
   }
   .hero-reference .hero-media {
     inset: -3% -38%;
-  }
-  .hero-reference .hero-poster {
-    object-position: 62% 50%;
-    filter: grayscale(1) brightness(1.02);
   }
   .hero-reference .hero-shade {
     background: linear-gradient(

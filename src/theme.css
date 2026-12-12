@@ -23,12 +23,6 @@
 .strip-symbol { color: #919191; }
 
 /* Keep the hero media clear, with a light lower veil for silver lettering. */
-.site-shell .hero-reference .hero-poster {
-  filter: grayscale(1) brightness(1.12);
-}
-.site-shell .hero-reference:is(:hover, :focus-within) .hero-poster {
-  filter: grayscale(0) brightness(1.12);
-}
 .hero-reference .hero-shade {
   background:
     linear-gradient(180deg, #4c4c4c14 0%, transparent 27%, #4c4c4c1f 56%, #4c4c4ca6 100%),

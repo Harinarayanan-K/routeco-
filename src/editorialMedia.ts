@@ -74,7 +74,7 @@ export const editorialImages = {
   },
 } as const satisfies Record<string, EditorialImage>;
 
-export const heroFilm: { src: string | null } = { src: "/videos/hero-truck.mp4" };
+export const heroFilm = { src: "/videos/hero-truck.mp4" } as const;
 
 export const editorialCollection: readonly EditorialImage[] =
   Object.values(editorialImages);

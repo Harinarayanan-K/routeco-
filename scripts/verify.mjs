@@ -271,8 +271,8 @@ try {
     reducedMotion: "reduce",
   });
   watch(mobile);
-  await open(mobile, "/", ".hero-poster");
-  assert.equal(await mobile.locator(".hero-video").count(), 0);
+  await open(mobile, "/", ".hero-video");
+  assert.equal(await mobile.locator(".hero img").count(), 0);
   await mobile.getByRole("button", { name: "Open menu", exact: true }).click();
   const menu = mobile.getByRole("navigation", { name: "Mobile navigation" });
   await menu.waitFor();
