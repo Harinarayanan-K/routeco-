@@ -1,0 +1,71 @@
+.privacy-banner {
+  position: fixed;
+  z-index: 6000;
+  inset: auto 24px 24px;
+  width: min(960px, calc(100% - 48px));
+  max-height: calc(100dvh - 120px);
+  margin-inline: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  padding: 26px 28px;
+  border: 1px solid #ffffff3d;
+  background: #343434;
+  color: #fafafa;
+  box-shadow: 0 16px 70px #00000066;
+  animation: privacy-banner-in 0.35s ease both;
+}
+:root[data-theme="black"] .privacy-banner { background: #111113; }
+.privacy-banner h2 {
+  margin: 0 0 12px;
+  font-family: Michroma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+.privacy-banner p { margin: 0; color: #dfdfdf; font-size: 14px; line-height: 1.65; }
+.privacy-banner-details { margin-top: 12px; }
+.privacy-banner-details summary { width: fit-content; cursor: pointer; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.privacy-banner-details > div { display: grid; gap: 12px; padding-top: 14px; }
+.privacy-banner-details a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.privacy-banner-actions { display: grid; gap: 10px; }
+.privacy-banner-actions button {
+  min-width: 154px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: 1px solid #ffffff80;
+  background: transparent;
+  color: #fafafa;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.privacy-banner-actions button:is(:hover, :focus-visible) {
+  border-color: var(--hover-accent);
+  background: var(--hover-accent);
+  color: #171717;
+}
+.privacy-settings-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.privacy-settings-button:is(:hover, :focus-visible),
+.privacy-banner-details summary:is(:hover, :focus-visible) { color: var(--hover-accent); }
+.privacy-banner :focus-visible, .privacy-settings-button:focus-visible { outline: 2px solid var(--hover-accent); outline-offset: 4px; }
+@keyframes privacy-banner-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) {
+  .privacy-banner { inset: auto 12px 12px; width: calc(100% - 24px); padding: 20px; grid-template-columns: 1fr; gap: 18px; }
+  .privacy-banner h2 { font-size: 13px; }
+  .privacy-banner-actions { grid-template-columns: 1fr 1fr; }
+  .privacy-banner-actions button { min-width: 0; padding: 12px 8px; }
+  .footer-bottom .privacy-settings-button { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .privacy-banner { animation: none; } }

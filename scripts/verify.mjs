@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
+import { acceptPrivacy } from "./privacy-test-helpers.mjs";
 const baseURL = process.env.ROUTECO_TEST_URL || "http://127.0.0.1:5173";
 const browser = await chromium.launch({
   channel: process.env.ROUTECO_BROWSER_CHANNEL || "chrome",
@@ -18,6 +19,7 @@ function watch(page) {
 async function open(page, path, selector) {
   await page.goto(`${baseURL}${path}`, { waitUntil: "networkidle" });
   await page.locator("#initial-loader").waitFor({ state: "detached" });
+  await acceptPrivacy(page);
   if (selector) await page.locator(selector).waitFor();
 }
 async function settled(page, selector) {

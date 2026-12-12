@@ -7,7 +7,9 @@
     <script>
       (() => {
         let theme = "gray";
-        try { if (localStorage.getItem("routeco-theme") === "black") theme = "black"; } catch {}
+        try {
+          if (localStorage.getItem("routeco-consent-v1") === "accepted" && localStorage.getItem("routeco-theme") === "black") theme = "black";
+        } catch {}
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "black" ? "#060607" : "#4c4c4c");
       })();

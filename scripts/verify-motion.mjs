@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
+import { acceptPrivacy } from "./privacy-test-helpers.mjs";
 import { PNG } from "pngjs";
 await mkdir("artifacts", { recursive: true });
 const baseURL = process.env.ROUTECO_TEST_URL || "http://127.0.0.1:5173";
@@ -47,6 +48,7 @@ try {
     late.every((e) => e > 0.99),
     "Title letters should finish visible",
   );
+  await acceptPrivacy(page);
   const canvas = page.locator(".silk-background canvas");
   console.log("RENDERER", await canvas.getAttribute("data-renderer"));
   assert.equal(await canvas.getAttribute("data-renderer"), "webgl");
@@ -114,6 +116,7 @@ try {
     reducedMotion: "reduce",
   });
   await mobile.goto(baseURL, { waitUntil: "networkidle" });
+  await acceptPrivacy(mobile);
   await mobile.waitForTimeout(700);
   assert.equal(
     await mobile.locator(".reveal-character").count(),

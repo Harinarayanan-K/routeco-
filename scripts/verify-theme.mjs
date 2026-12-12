@@ -2,6 +2,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { PNG } from "pngjs";
+import { acceptPrivacy } from "./privacy-test-helpers.mjs";
 const baseURL = process.env.ROUTECO_TEST_URL || "http://127.0.0.1:5173";
 const browser = await chromium.launch({
   channel: process.env.ROUTECO_BROWSER_CHANNEL || "chrome",
@@ -19,6 +20,7 @@ try {
   watch(page);
   await page.goto(baseURL, { waitUntil: "networkidle" });
   await page.locator("#initial-loader").waitFor({ state: "detached" });
+  await acceptPrivacy(page);
   const toggle = page.getByRole("button", { name: "Black theme", exact: true });
   assert.equal(await toggle.getAttribute("aria-pressed"), "false");
   assert.equal(await toggle.locator(".lucide-moon").count(), 1);

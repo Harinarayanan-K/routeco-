@@ -44,6 +44,7 @@ import ClientTestimonials from "./TestimonialsSection";
 import TrackingAnimation from "./TrackingAnimation";
 import EditorialGallery from "./EditorialGallery";
 import HeroFilm from "./HeroFilm";
+import PrivacyBanner from "./PrivacyBanner";
 import { CharacterReveal, WordReveal } from "./TextReveal";
 import {
   Globe2,
@@ -953,6 +954,7 @@ function App({ onHeroReady }: { onHeroReady: () => void }) {
         </AnimatePresence>
       </main>
       <SiteFooter />
+      <PrivacyBanner />
       {modal && (
         <Dialog
           title="Routeco image gallery"

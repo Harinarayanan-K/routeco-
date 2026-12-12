@@ -8,34 +8,48 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
+import { privacyStorageKey, readPrivacyChoice, themeStorageKey } from "./privacyStorage";
+import type { PrivacyChoice } from "./privacyStorage";
 
 type Theme = "gray" | "black";
-const storageKey = "routeco-theme";
 const ThemeContext = createContext<{
   theme: Theme;
   toggleTheme: () => void;
+  privacyChoice: PrivacyChoice | null;
+  privacyRequested: boolean;
+  openPrivacy: () => void;
+  choosePrivacy: (choice: PrivacyChoice) => void;
 } | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() =>
     document.documentElement.dataset.theme === "black" ? "black" : "gray",
   );
+  const [privacyChoice, setPrivacyChoice] = useState(readPrivacyChoice);
+  const [privacyRequested, setPrivacyRequested] = useState(false);
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "black" ? "#060607" : "#4c4c4c");
-    try {
-      localStorage.setItem(storageKey, theme);
-    } catch {
-      /* The switch still works when storage is unavailable. */
-    }
   }, [theme]);
 
   useEffect(() => {
+    // Discard theme preferences saved by versions without the consent banner.
+    if (privacyChoice === "accepted") return;
+    try { localStorage.removeItem(themeStorageKey); } catch { /* Storage may be blocked. */ }
+  }, [privacyChoice]);
+
+  useEffect(() => {
     const sync = (event: StorageEvent) => {
-      if (event.key === storageKey || event.key === null)
+      const choice = readPrivacyChoice();
+      if (event.key === privacyStorageKey || event.key === null) {
+        setPrivacyChoice(choice);
+        setPrivacyRequested(false);
+      }
+      if (event.key === null) setTheme("gray");
+      if (event.key === themeStorageKey && choice === "accepted")
         setTheme(event.newValue === "black" ? "black" : "gray");
     };
     window.addEventListener("storage", sync);
@@ -45,10 +59,27 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       theme,
-      toggleTheme: () =>
-        setTheme((current) => (current === "gray" ? "black" : "gray")),
+      toggleTheme: () => {
+        const next = theme === "gray" ? "black" : "gray";
+        setTheme(next);
+        if (privacyChoice === "accepted" && readPrivacyChoice() === "accepted") {
+          try { localStorage.setItem(themeStorageKey, next); } catch { /* Current visit still works. */ }
+        }
+      },
+      privacyChoice,
+      privacyRequested,
+      openPrivacy: () => setPrivacyRequested(true),
+      choosePrivacy: (choice: PrivacyChoice) => {
+        setPrivacyChoice(choice);
+        setPrivacyRequested(false);
+        try {
+          localStorage.setItem(privacyStorageKey, choice);
+          if (choice === "accepted") localStorage.setItem(themeStorageKey, theme);
+          else localStorage.removeItem(themeStorageKey);
+        } catch { /* Honor the choice for this visit when storage is unavailable. */ }
+      },
     }),
-    [theme],
+    [theme, privacyChoice, privacyRequested],
   );
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

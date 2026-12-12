@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
+import { acceptPrivacy } from "./privacy-test-helpers.mjs";
 await mkdir("artifacts", { recursive: true });
 const baseURL = process.env.ROUTECO_TEST_URL || "http://127.0.0.1:5173";
 const browser = await chromium.launch({
@@ -14,6 +15,7 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(baseURL, { waitUntil: "networkidle" });
+  await acceptPrivacy(page);
   await page.evaluate(() => document.fonts.ready);
   const card = page.getByRole("link", {
     name: "Explore Air freight",
@@ -46,6 +48,7 @@ try {
   assert.ok(hovered.scale > 1 && hovered.scale <= 1.04);
   await page.screenshot({ path: "artifacts/editorial-services-hover.png" });
   await page.mouse.move(0, 0);
+  await page.keyboard.press("Tab");
   await card.focus();
   await page.waitForTimeout(800);
   assert.equal(await card.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(0)",
@@ -125,6 +128,7 @@ try {
   });
   mobile.on("pageerror", (error) => errors.push(error.message));
   await mobile.goto(baseURL, { waitUntil: "networkidle" });
+  await acceptPrivacy(mobile);
   assert.equal(
     await mobile.locator(".shipment-journey, .journey-layout").count(),
     0,

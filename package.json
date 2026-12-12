@@ -12,7 +12,8 @@
     "test:editorial": "node scripts/verify-editorial.mjs",
     "test:loader": "node scripts/verify-loader.mjs",
     "test:tracking-animation": "node scripts/verify-tracking-animation.mjs",
-    "test:theme": "node scripts/verify-theme.mjs"
+    "test:theme": "node scripts/verify-theme.mjs",
+    "test:privacy": "node scripts/verify-privacy.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.30",

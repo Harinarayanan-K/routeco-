@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
+import { acceptPrivacy } from "./privacy-test-helpers.mjs";
 await mkdir("artifacts", { recursive: true });
 const baseURL = process.env.ROUTECO_TEST_URL || "http://127.0.0.1:5173";
 const browser = await chromium.launch({
@@ -15,6 +16,7 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${baseURL}/#track`, { waitUntil: "networkidle" });
   await page.locator("#initial-loader").waitFor({ state: "detached" });
+  await acceptPrivacy(page);
   const scene = page.locator(".delivery-scene");
   const figure = page.locator(".delivery-illustration");
   await scene.scrollIntoViewIfNeeded();
@@ -96,6 +98,7 @@ try {
   mobile.on("pageerror", (error) => errors.push(error.message));
   await mobile.goto(`${baseURL}/#track`, { waitUntil: "networkidle" });
   await mobile.locator("#initial-loader").waitFor({ state: "detached" });
+  await acceptPrivacy(mobile);
   const mobileScene = mobile.locator(".delivery-scene");
   await mobileScene.scrollIntoViewIfNeeded();
   await mobile.waitForTimeout(400);

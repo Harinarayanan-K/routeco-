@@ -15,6 +15,7 @@ import { editorialImages } from "./editorialMedia";
 import type { EditorialImage } from "./editorialMedia";
 import { email, phone } from "./siteContent";
 import { useTouchImageColor } from "./useTouchImageColor";
+import { PrivacySettingsButton } from "./PrivacyBanner";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -278,7 +279,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Routeco Shipping L.L.C.</span>
-        <span>Every route starts with trust.</span>
+        <PrivacySettingsButton />
         <a href="#main">
           Back to top <ArrowUpRight size={13} aria-hidden="true" />
         </a>
