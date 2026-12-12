@@ -135,12 +135,21 @@
     transform 0.8s var(--page-ease),
     filter 0.8s var(--page-ease);
 }
-a:is(:hover, :focus-visible) .image-reveal img,
-button:is(:hover, :focus-visible) .image-reveal img,
-.image-reveal:is(:hover, :focus-within) img {
+a:focus-visible .image-reveal img,
+button:focus-visible .image-reveal img,
+.image-reveal:focus-within img {
   filter: grayscale(0);
   transform: scale(1.035);
 }
+@media (hover: hover) and (pointer: fine) {
+  a:hover .image-reveal img,
+  button:hover .image-reveal img,
+  .image-reveal:hover img {
+    filter: grayscale(0);
+    transform: scale(1.035);
+  }
+}
+.image-touch-hint { display: none; }
 .image-reveal:focus-within {
   outline: 1px solid #eeeeee;
   outline-offset: 4px;
@@ -1267,11 +1276,31 @@ a:is(:hover, :focus-visible) .image-action {
 }
 @media (hover: none), (pointer: coarse) {
   .image-reveal img,
-  a:is(:hover, :focus-visible) .image-reveal img,
-  button:is(:hover, :focus-visible) .image-reveal img,
-  .image-reveal:is(:hover, :focus-within) img {
-    filter: grayscale(0);
+  .image-reveal:focus-within img {
+    filter: grayscale(1);
     transform: none;
+  }
+  .image-reveal[data-color-revealed="true"] img,
+  a:focus-visible .image-reveal img,
+  button:focus-visible .image-reveal img,
+  .image-reveal img:focus-visible {
+    filter: grayscale(0);
+  }
+  .image-touch-hint {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    left: 16px;
+    padding: 7px 10px;
+    border: 1px solid #ffffff3d;
+    border-radius: 20px;
+    background: #111111c9;
+    color: #fff;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    pointer-events: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

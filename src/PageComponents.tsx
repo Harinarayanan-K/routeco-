@@ -14,6 +14,7 @@ import { CharacterReveal } from "./TextReveal";
 import { editorialImages } from "./editorialMedia";
 import type { EditorialImage } from "./editorialMedia";
 import { email, phone } from "./siteContent";
+import { useTouchImageColor } from "./useTouchImageColor";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -125,6 +126,7 @@ export function ImageReveal({
   focusable?: boolean;
 }) {
   const target = useRef<HTMLDivElement>(null);
+  const touchColor = useTouchImageColor(target, image.src);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target,
@@ -135,6 +137,8 @@ export function ImageReveal({
     <motion.div
       ref={target}
       className={`image-reveal ${className}`}
+      data-color-revealed={touchColor.revealed}
+      {...touchColor.handlers}
       initial={reduced ? false : { clipPath: "inset(8% 0 8% 0)", opacity: 0 }}
       whileInView={{ clipPath: "inset(0% 0 0% 0)", opacity: 1 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -150,6 +154,7 @@ export function ImageReveal({
           tabIndex={focusable ? 0 : undefined}
         />
       </motion.div>
+      <span className="image-touch-hint" aria-hidden="true">{touchColor.hint}</span>
     </motion.div>
   );
 }

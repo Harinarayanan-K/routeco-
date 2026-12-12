@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { editorialCollection } from "./editorialMedia";
+import { useTouchImageColor } from "./useTouchImageColor";
 
 export default function EditorialGallery({
   initialIndex = 0,
@@ -9,6 +10,8 @@ export default function EditorialGallery({
 }) {
   const [index, setIndex] = useState(initialIndex);
   const image = editorialCollection[index];
+  const stage = useRef<HTMLDivElement>(null);
+  const touchColor = useTouchImageColor(stage, image.src);
   const move = (direction: number) =>
     setIndex(
       (value) =>
@@ -41,7 +44,8 @@ export default function EditorialGallery({
 
   return (
     <div className="editorial-gallery">
-      <div className="editorial-gallery-stage">
+      <div className="editorial-gallery-stage" ref={stage}
+        data-color-revealed={touchColor.revealed} {...touchColor.handlers}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.img
             key={image.src}
@@ -56,6 +60,7 @@ export default function EditorialGallery({
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           />
         </AnimatePresence>
+        <span className="image-touch-hint" aria-hidden="true">{touchColor.hint}</span>
       </div>
       <div className="editorial-gallery-caption">
         <div aria-live="polite" aria-atomic="true">

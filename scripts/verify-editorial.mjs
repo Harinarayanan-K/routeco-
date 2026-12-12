@@ -160,9 +160,76 @@ try {
     "Reduced motion should show the testimonial heading as static text",
   );
   await mobile.screenshot({ path: "artifacts/clients-quoted-mobile.png" });
+  for (const theme of ["gray", "black"]) {
+    await mobile.evaluate(value => localStorage.setItem("routeco-theme", value), theme);
+    await mobile.emulateMedia({ reducedMotion: theme === "gray" ? "reduce" : "no-preference" });
+    await mobile.goto(baseURL, { waitUntil: "networkidle" });
+    const mobileCard = mobile.getByRole("link", { name: "Explore Air freight", exact: true });
+    const photo = mobileCard.locator(".image-reveal");
+    const filter = () => photo.locator("img").evaluate(el => getComputedStyle(el).filter);
+    await photo.scrollIntoViewIfNeeded();
+    await mobile.waitForTimeout(1400);
+    assert.equal(await filter(), "grayscale(1)", `${theme}: mobile photos start monochrome`);
+
+    // A real scrolling gesture over the photograph must not consume navigation
+    // or count as a tap. CDP sends the same pointer cancellation as touch scroll.
+    const bounds = await photo.boundingBox();
+    const touch = await mobile.context().newCDPSession(mobile);
+    const x = Math.round(bounds.x + bounds.width / 2);
+    const y = Math.round(Math.max(160, bounds.y + 250));
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let step = 1; step <= 6; step++) {
+      await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - step * 20 }] });
+    }
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await touch.detach();
+    assert.equal(await photo.getAttribute("data-color-revealed"), "false", "Scrolling must not reveal color");
+
+    await photo.tap();
+    await mobile.waitForTimeout(900);
+    assert.equal(new URL(mobile.url()).pathname, "/", "First photo tap must stay on the homepage");
+    assert.equal(await filter(), "grayscale(0)", `${theme}: first touch tap reveals the original color`);
+    assert.equal(await photo.locator(".image-touch-hint").innerText(), "Tap again to open");
+    await mobile.screenshot({ path: `artifacts/editorial-mobile-color-${theme}.png` });
+
+    await mobileCard.locator("h3").tap();
+    await mobile.waitForURL("**/services/air-freight");
+    const standalone = mobile.locator(".service-detail-layout > .image-reveal");
+    await standalone.tap();
+    await mobile.waitForTimeout(900);
+    assert.equal(await standalone.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(0)");
+    await standalone.tap();
+    await mobile.waitForTimeout(900);
+    assert.equal(await standalone.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(1)",
+      "Standalone images should toggle back to monochrome, without sticky touch hover");
+
+    await mobile.goto(baseURL, { waitUntil: "networkidle" });
+    await photo.tap();
+    await mobile.locator(".selected-freight .section-heading h2").tap();
+    await mobile.waitForTimeout(900);
+    assert.equal(await filter(), "grayscale(1)", "Tapping elsewhere restores monochrome");
+    await photo.tap();
+    await photo.tap();
+    await mobile.waitForURL("**/services/air-freight");
+
+    await mobile.goto(`${baseURL}/gallery`, { waitUntil: "networkidle" });
+    const galleryPhoto = mobile.locator(".gallery-card .image-reveal").first();
+    await galleryPhoto.tap();
+    assert.equal(await mobile.getByRole("dialog").count(), 0, "First gallery tap reveals color before opening");
+    await galleryPhoto.tap();
+    const viewer = mobile.getByRole("dialog", { name: "Routeco image gallery" });
+    await viewer.waitFor();
+    const stage = viewer.locator(".editorial-gallery-stage");
+    await stage.tap();
+    await mobile.waitForTimeout(900);
+    assert.equal(await stage.locator("img").evaluate(el => getComputedStyle(el).filter), "grayscale(0)");
+    await viewer.getByRole("button", { name: "Next image" }).tap();
+    await mobile.waitForTimeout(1000);
+    assert.equal(await stage.getAttribute("data-color-revealed"), "false", "A new gallery image starts monochrome");
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: service hover and keyboard captions, subtle zoom, removed shipment journey, reference-sized testimonial grid and avatars, honest content status, mobile stacking, and reduced motion.",
+    "PASS: desktop hover and keyboard color, real mobile tap/scroll behavior in both themes, service and gallery navigation, standalone color toggles, testimonial layout, and reduced motion.",
   );
 } finally {
   await browser.close();

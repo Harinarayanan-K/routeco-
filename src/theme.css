@@ -137,9 +137,16 @@
   }
 }
 @media (hover: none), (pointer: coarse) {
-  .editorial-gallery-stage > img,
   .editorial-gallery-thumbnails button img,
   .contact > img {
+    filter: grayscale(0);
+  }
+  .editorial-gallery-stage > img,
+  .editorial-gallery-stage > img:hover {
+    filter: grayscale(1);
+  }
+  .editorial-gallery-stage[data-color-revealed="true"] > img,
+  .editorial-gallery-stage > img:focus-visible {
     filter: grayscale(0);
   }
 }
