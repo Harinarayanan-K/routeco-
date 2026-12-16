@@ -13,7 +13,9 @@
     "test:loader": "node scripts/verify-loader.mjs",
     "test:tracking-animation": "node scripts/verify-tracking-animation.mjs",
     "test:theme": "node scripts/verify-theme.mjs",
-    "test:privacy": "node scripts/verify-privacy.mjs"
+    "test:privacy": "node scripts/verify-privacy.mjs",
+    "test:chat": "node scripts/verify-chat.mjs",
+    "test:chat-entrance": "node scripts/verify-chat-entrance.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.30",

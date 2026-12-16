@@ -79,11 +79,13 @@ function PreparedEnquiry({
 
 export function QuoteForm({
   service = "Not sure — please advise",
+  initialDraft = {},
 }: {
   service?: string;
+  initialDraft?: Record<string, string>;
 }) {
   const [prepared, setPrepared] = useState<Enquiry | null>(null);
-  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [draft, setDraft] = useState<Record<string, string>>(initialDraft);
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);

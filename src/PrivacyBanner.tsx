@@ -57,6 +57,10 @@ export default function PrivacyBanner() {
               only when you send the message through your email app. For privacy
               questions, contact Routeco Shipping L.L.C. at <a href={`mailto:${email}`}>{email}</a>.
             </p>
+            <p>
+              Our automated chat uses service information locally. Chat messages
+              stay in this tab and are cleared when you reload or start a new conversation.
+            </p>
           </div>
         </details>
       </div>

@@ -1,4 +1,4 @@
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { allServices, email, phone } from "./siteContent";
 import { editorialCollection, editorialImages } from "./editorialMedia";
@@ -11,6 +11,7 @@ import {
 } from "./PageComponents";
 import { ContactForm, QuoteForm } from "./EnquiryForms";
 import { CharacterReveal, WordReveal } from "./TextReveal";
+import { readChatQuote } from "./chatQuote";
 
 export function ServicesPage() {
   return (
@@ -217,8 +218,10 @@ const bookingSteps = [
 
 export function BookingPage() {
   const [params] = useSearchParams();
+  const location = useLocation();
+  const chatQuote = readChatQuote(location.state?.chatQuote);
   const requested = params.get("service");
-  const service = allServices.find((item) => item.title === requested)?.title;
+  const service = allServices.find((item) => item.title === requested)?.title || chatQuote?.service;
   return (
     <>
       <PageHeading
@@ -243,7 +246,7 @@ export function BookingPage() {
           </a>
         </aside>
         <Reveal className="booking-page-form" delay={0.15}>
-          <QuoteForm key={service} service={service} />
+          <QuoteForm key={location.key} service={service} initialDraft={chatQuote || {}} />
         </Reveal>
       </section>
     </>

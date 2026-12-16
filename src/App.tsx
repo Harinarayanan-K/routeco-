@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import {
   Link,
@@ -57,6 +57,7 @@ import {
 } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const ChatWidget = lazy(() => import("./ChatWidget"));
 
 const regions = [
   {
@@ -955,6 +956,7 @@ function App({ onHeroReady }: { onHeroReady: () => void }) {
       </main>
       <SiteFooter />
       <PrivacyBanner />
+      <Suspense fallback={null}><ChatWidget /></Suspense>
       {modal && (
         <Dialog
           title="Routeco image gallery"
